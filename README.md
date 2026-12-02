@@ -2,7 +2,7 @@
 
 This library provides convenient access to the Scalar REST API from Python.
 
-The full API of this library can be found in [api.md](./api.md).
+The full API of this library can be found in [api.md](https://github.com/scalar/scalar-python/blob/main/api.md).
 
 <br />
 
@@ -10,13 +10,14 @@ The full API of this library can be found in [api.md](./api.md).
 
 - [Installation](#installation)
 - [Usage](#usage)
-- [API Reference](./api.md)
+- [API Reference](https://github.com/scalar/scalar-python/blob/main/api.md)
 - [Async](#async)
 - [Authentication](#authentication)
 - [Errors](#errors)
 - [Client Options](#client-options)
 - [Retries and Timeouts](#retries-and-timeouts)
-- [Helpers](#helpers)
+- [Raw responses](#raw-responses)
+- [Undocumented requests](#undocumented-requests)
 - [Logging](#logging)
 - [Requirements](#requirements)
 
@@ -48,7 +49,7 @@ print(registry)
 
 The examples in the following sections assume a `client` configured as shown above.
 
-See the [API reference](./api.md) for every available operation.
+See the [API reference](https://github.com/scalar/scalar-python/blob/main/api.md) for every available operation.
 
 <br />
 
@@ -69,6 +70,8 @@ async def main() -> None:
 
 asyncio.run(main())
 ```
+
+The async client sends requests through httpx by default. To use aiohttp instead, install the `aiohttp` extra (`pip install 'scalar-sdk[aiohttp]'`, quoted because shells such as zsh expand the brackets) and pass `http_client=DefaultAioHttpClient()` (`from scalar_sdk import DefaultAioHttpClient`) to `AsyncScalar`.
 
 <br />
 
@@ -137,10 +140,36 @@ Generated clients support request timeouts and retry temporary failures such as 
 
 <br />
 
-## Helpers
+## Raw responses
 
-- Use `client.with_raw_response.<resource>.<method>(...)` to access the raw `httpx.Response` and parse it yourself.
-- Use `client.with_streaming_response.<resource>.<method>(...)` to stream a response body without buffering it.
+Prefix a call with `with_raw_response` to get the HTTP response alongside the parsed value. Its `parse()` returns what the ordinary call would have returned:
+
+```python
+response = client.with_raw_response.registry.list_all_api_documents()
+print(response.status_code, response.headers)
+registry = response.parse()
+```
+
+`with_streaming_response` returns the same response without reading its body first. Use it as a context manager, and read the body with `read()`, `iter_bytes()` or `parse()` inside the block.
+
+<br />
+
+## Undocumented requests
+
+Every generated method takes `extra_headers`, `extra_query` and `extra_body`, which add headers, query parameters and body properties the document does not describe; values given there win over the method’s own. For an endpoint the SDK has no method for, call the client’s `get`, `post`, `put`, `patch` or `delete` with a path relative to the base URL and the type to parse the response into:
+
+```python
+import httpx
+
+response = client.post(
+    "/undocumented/endpoint",
+    cast_to=httpx.Response,
+    body={"name": "value"},
+)
+print(response.headers)
+```
+
+These calls go through the client’s authentication, retries and timeouts like any generated method. `cast_to=httpx.Response` returns the response unparsed; a model class from this package parses the body into it.
 
 <br />
 
