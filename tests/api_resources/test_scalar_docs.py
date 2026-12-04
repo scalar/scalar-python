@@ -66,6 +66,7 @@ class TestScalarDocs:
                 "workspace_uuid": "{12345678-1234-4234-8234-123456789abc}",
                 "repo_uuid": "{abcdef01-1234-4234-8234-123456789abc}",
             },
+            gitlab_repository={"id": 278964},
         )
 
     @smoke_case("scalarDocs.retrieveProject:single", operation="retrieveProject", path="/v1/docs/{slug}")
