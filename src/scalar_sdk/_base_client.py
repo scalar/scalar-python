@@ -2972,6 +2972,23 @@ class AsyncAPIClient(BaseClient[httpx.AsyncClient, AsyncStream[Any]]):
         return self._request_api_list(model, page, opts, cursor_config=cursor_config)
 
 
+def _check_max_retries(max_retries: int | NotGiven) -> None:
+    """Refuses a `None` retry count, as the client constructor does, before it reaches a retry loop."""
+    if max_retries is None:  # pyright: ignore[reportUnnecessaryComparison]
+        raise TypeError("max_retries cannot be None. If you want to disable retries, pass `0`")
+
+
+def _resolve_max_retries(client: BaseClient[Any, Any], max_retries: int | NotGiven) -> int:
+    """The retry count a call resolved (its own, or its operation's), else the client's; refuses `None`.
+
+    The one place the runtime helpers that send outside `make_request_options` (a signed upload's
+    transfer, a signed or requested URL's fetch) turn a call's `max_retries` into a count, so each
+    resolves it, and refuses a bad one, the way an ordinary request does.
+    """
+    _check_max_retries(max_retries)
+    return client.max_retries if isinstance(max_retries, NotGiven) else max_retries
+
+
 def make_request_options(
     *,
     query: Query | None = None,
@@ -3005,9 +3022,7 @@ def make_request_options(
     # The call's own retry count, or the method's configured one; `FinalRequestOptions.get_max_retries`
     # prefers it over the client's.
     if is_given(max_retries):
-        if max_retries is None:  # pyright: ignore[reportUnnecessaryComparison]
-            # Checked here as the client constructor checks it, rather than failing later in the retry loop.
-            raise TypeError("max_retries cannot be None. If you want to disable retries, pass `0`")
+        _check_max_retries(max_retries)
         options["max_retries"] = max_retries
 
     if idempotency_key is not None:
