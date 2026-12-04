@@ -26,6 +26,8 @@ class GithubProject(BaseModel):
 
     active_deployment: Optional[ActiveDeployment] = FieldInfo(alias="activeDeployment", default=None)
 
+    privacy_revision: Optional[str] = FieldInfo(alias="privacyRevision", default=None)
+
     last_published: Optional[Timestamp] = FieldInfo(alias="lastPublished", default=None)
 
     last_published_uid: Optional[str] = FieldInfo(alias="lastPublishedUid", default=None)
