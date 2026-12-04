@@ -260,9 +260,10 @@ class ScalarDocsResource(SyncAPIResource):
         slug: Slug | Omit = omit,
         is_private: bool | Omit = omit,
         blank: bool | Omit = omit,
-        provider: Literal["forgejo", "github", "bitbucket"],
+        provider: Literal["forgejo", "github", "bitbucket", "gitlab"],
         github_repository: scalar_doc_create_project_params.GithubRepository | Omit = omit,
         bitbucket_repository: scalar_doc_create_project_params.BitbucketRepository | Omit = omit,
+        gitlab_repository: scalar_doc_create_project_params.GitlabRepository | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -282,6 +283,7 @@ class ScalarDocsResource(SyncAPIResource):
             provider: Body parameter.
             github_repository: Body parameter.
             bitbucket_repository: Body parameter.
+            gitlab_repository: Body parameter.
             extra_headers: Send extra headers with the request.
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
@@ -310,6 +312,7 @@ class ScalarDocsResource(SyncAPIResource):
                     "provider": provider,
                     "github_repository": github_repository,
                     "bitbucket_repository": bitbucket_repository,
+                    "gitlab_repository": gitlab_repository,
                 },
                 scalar_doc_create_project_params.ScalarDocCreateProjectParams,
             ),
@@ -982,9 +985,10 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         slug: Slug | Omit = omit,
         is_private: bool | Omit = omit,
         blank: bool | Omit = omit,
-        provider: Literal["forgejo", "github", "bitbucket"],
+        provider: Literal["forgejo", "github", "bitbucket", "gitlab"],
         github_repository: scalar_doc_create_project_params.GithubRepository | Omit = omit,
         bitbucket_repository: scalar_doc_create_project_params.BitbucketRepository | Omit = omit,
+        gitlab_repository: scalar_doc_create_project_params.GitlabRepository | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1004,6 +1008,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
             provider: Body parameter.
             github_repository: Body parameter.
             bitbucket_repository: Body parameter.
+            gitlab_repository: Body parameter.
             extra_headers: Send extra headers with the request.
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
@@ -1032,6 +1037,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
                     "provider": provider,
                     "github_repository": github_repository,
                     "bitbucket_repository": bitbucket_repository,
+                    "gitlab_repository": gitlab_repository,
                 },
                 scalar_doc_create_project_params.ScalarDocCreateProjectParams,
             ),
