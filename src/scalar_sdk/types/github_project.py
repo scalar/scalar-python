@@ -52,6 +52,8 @@ class GithubProject(BaseModel):
 
     access_groups: object = FieldInfo(alias="accessGroups")
 
+    sign_in_expiry_seconds: Optional[int] = FieldInfo(alias="signInExpirySeconds", default=None)
+
     slug: Slug
 
     publish_status: str = FieldInfo(alias="publishStatus")
