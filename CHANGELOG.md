@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.9.0](https://github.com/scalar/scalar-python/compare/v0.8.0...v0.9.0) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** request-shape POST v1/docs/{p}/publish.commit_sha — union on one side only (review: direction-dependent; read the hunk)
+
+### Features
+
+* **api:** add response-shape `GET v1/guides→[].signInExpirySeconds` ([a12c852](https://github.com/scalar/scalar-python/commit/a12c852214ed900b7909916b930c11c031f43977))
+* **api:** update enum-values `POST v1/docs.provider` (+2 more changes) ([53dffe5](https://github.com/scalar/scalar-python/commit/53dffe586980aadfb72517d747565b9953c32df0))
+* **api:** update request-shape POST v1/docs/{p}/publish.commit_sha ([a02fdc2](https://github.com/scalar/scalar-python/commit/a02fdc23c6bacd41d1fac477cf75373e0fdd0d2a))
+* **api:** update SDK surface (2 changes) ([64087e8](https://github.com/scalar/scalar-python/commit/64087e879b18f435bb02f2957f99bc190dcbb2c5))
+* **api:** update SDK surface (81 changes) ([dc4ff31](https://github.com/scalar/scalar-python/commit/dc4ff3153a3464ff0d04629b6db752c0d5687dc3))
+
+
+### Chores
+
+* **api:** update generated SDK content ([50d4b22](https://github.com/scalar/scalar-python/commit/50d4b22758b27c39254d468a450aa14899e87f3e))
+
 ## [0.8.0](https://github.com/scalar/scalar-python/compare/v0.7.0...v0.8.0) (2026-11-25)
 
 

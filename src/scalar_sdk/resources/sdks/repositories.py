@@ -63,6 +63,7 @@ class RepositoriesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RepositoryLinkResponse:
         """
         Link an existing language target to a GitHub repository accessible through the Scalar GitHub App. Requires team edit permission and a paid SDK automation plan. Native delivery writes at the repository root; use a separate repository for each target. Directory fields are unsupported. Linking can immediately sync the current build under automatic promotion; pass promotion: manual to hold it back. If GitHub access is missing, connect GitHub and grant the App access in Scalar Dashboard before retrying.
@@ -78,6 +79,7 @@ class RepositoriesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RepositoryLinkResponse: Default Response
@@ -107,7 +109,11 @@ class RepositoriesResource(SyncAPIResource):
                 repository_link_params.RepositoryLinkParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RepositoryLinkResponse,
         )
@@ -137,6 +143,7 @@ class RepositoriesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RepositoryUnlinkResponse:
         """
         Unlink one language target from its repository.
@@ -148,6 +155,7 @@ class RepositoriesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RepositoryUnlinkResponse: Default Response
@@ -167,7 +175,11 @@ class RepositoriesResource(SyncAPIResource):
         return self._delete(
             path_template("/v1/sdks/{uid}/repositories/{language}", **{"uid": uid, "language": language}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RepositoryUnlinkResponse,
         )
@@ -206,6 +218,7 @@ class RepositoriesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RepositoryUpdatePublishingResponse:
         """
         Toggle publish-on-merge and the release settings for a linked target.
@@ -226,6 +239,7 @@ class RepositoriesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RepositoryUpdatePublishingResponse: Default Response
@@ -260,7 +274,11 @@ class RepositoriesResource(SyncAPIResource):
                 repository_update_publishing_params.RepositoryUpdatePublishingParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RepositoryUpdatePublishingResponse,
         )
@@ -304,6 +322,7 @@ class AsyncRepositoriesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RepositoryLinkResponse:
         """
         Link an existing language target to a GitHub repository accessible through the Scalar GitHub App. Requires team edit permission and a paid SDK automation plan. Native delivery writes at the repository root; use a separate repository for each target. Directory fields are unsupported. Linking can immediately sync the current build under automatic promotion; pass promotion: manual to hold it back. If GitHub access is missing, connect GitHub and grant the App access in Scalar Dashboard before retrying.
@@ -319,6 +338,7 @@ class AsyncRepositoriesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RepositoryLinkResponse: Default Response
@@ -348,7 +368,11 @@ class AsyncRepositoriesResource(AsyncAPIResource):
                 repository_link_params.RepositoryLinkParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RepositoryLinkResponse,
         )
@@ -378,6 +402,7 @@ class AsyncRepositoriesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RepositoryUnlinkResponse:
         """
         Unlink one language target from its repository.
@@ -389,6 +414,7 @@ class AsyncRepositoriesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RepositoryUnlinkResponse: Default Response
@@ -408,7 +434,11 @@ class AsyncRepositoriesResource(AsyncAPIResource):
         return await self._delete(
             path_template("/v1/sdks/{uid}/repositories/{language}", **{"uid": uid, "language": language}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RepositoryUnlinkResponse,
         )
@@ -447,6 +477,7 @@ class AsyncRepositoriesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RepositoryUpdatePublishingResponse:
         """
         Toggle publish-on-merge and the release settings for a linked target.
@@ -467,6 +498,7 @@ class AsyncRepositoriesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RepositoryUpdatePublishingResponse: Default Response
@@ -501,7 +533,11 @@ class AsyncRepositoriesResource(AsyncAPIResource):
                 repository_update_publishing_params.RepositoryUpdatePublishingParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RepositoryUpdatePublishingResponse,
         )

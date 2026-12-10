@@ -13,4 +13,8 @@ class VersionCreateParams(TypedDict, total=False):
     version: Required[str]
 
     api_version: Annotated[object, PropertyInfo(alias="apiVersion")]
-    """Removed. A request that carries it is refused with a 400."""
+    """
+    Removed. A request that carries it is refused with a 400.
+    
+    Deprecated.
+    """
