@@ -14,6 +14,9 @@ class TestSdks:
     @smoke_case("sdks.list:all", operation="list", path="/v1/sdks")
     def test_method_list_with_all_params(self) -> None:
         sdk = client.sdks.list(
+            cursor="UakgbKJ5m9gl0JDMbcJqL",
+            namespace="acme",
+            slug="acme-api",
             limit=20,
         )
 
@@ -77,4 +80,5 @@ class TestSdks:
             version="1.2.0",
             custom_code_ref="scalar-next",
             languages=["typescript"],
+            config='{"targets":{"typescript":{"packageName":"@acme/sdk"}}}',
         )

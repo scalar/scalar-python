@@ -590,6 +590,7 @@ class RegistryResource(SyncAPIResource):
         version: Version,
         document: str,
         force: bool | Omit = omit,
+        is_current: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -607,6 +608,7 @@ class RegistryResource(SyncAPIResource):
             version: Body parameter.
             document: Body parameter.
             force: Body parameter.
+            is_current: Make this the current version of the document or, for a tagged version such as `1.0.0-beta`, of that tag only. Defaults to true; send false to add the version without making it current. Either way, linked SDKs build a new untagged version, and those builds can become current and sync to their repositories.
             extra_headers: Send extra headers with the request.
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
@@ -637,6 +639,7 @@ class RegistryResource(SyncAPIResource):
                     "version": version,
                     "document": document,
                     "force": force,
+                    "is_current": is_current,
                 },
                 registry_create_api_document_version_params.RegistryCreateAPIDocumentVersionParams,
             ),
@@ -1320,6 +1323,7 @@ class AsyncRegistryResource(AsyncAPIResource):
         version: Version,
         document: str,
         force: bool | Omit = omit,
+        is_current: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1337,6 +1341,7 @@ class AsyncRegistryResource(AsyncAPIResource):
             version: Body parameter.
             document: Body parameter.
             force: Body parameter.
+            is_current: Make this the current version of the document or, for a tagged version such as `1.0.0-beta`, of that tag only. Defaults to true; send false to add the version without making it current. Either way, linked SDKs build a new untagged version, and those builds can become current and sync to their repositories.
             extra_headers: Send extra headers with the request.
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
@@ -1367,6 +1372,7 @@ class AsyncRegistryResource(AsyncAPIResource):
                     "version": version,
                     "document": document,
                     "force": force,
+                    "is_current": is_current,
                 },
                 registry_create_api_document_version_params.RegistryCreateAPIDocumentVersionParams,
             ),

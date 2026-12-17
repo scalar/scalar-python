@@ -43,6 +43,7 @@ class TestScalarDocs:
     @smoke_case("scalarDocs.listProjects:all", operation="listProjects", path="/v1/docs")
     def test_method_list_projects_with_all_params(self) -> None:
         scalar_doc = client.scalar_docs.list_projects(
+            cursor="UakgbKJ5m9gl0JDMbcJqL",
             limit=20,
         )
 
@@ -111,6 +112,7 @@ class TestScalarDocs:
         scalar_doc = client.scalar_docs.publish_project(
             slug="acme-docs",
             commit_sha="0123456789abcdef0123456789abcdef01234567",
+            upload_uid="x",
             preview=False,
             config_path="scalar.config.json",
         )
