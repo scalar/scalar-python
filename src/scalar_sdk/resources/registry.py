@@ -57,6 +57,7 @@ class RegistryResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RegistryListAllAPIDocumentsResponse:
         """
         List all API documents across every namespace the caller can access.
@@ -66,6 +67,7 @@ class RegistryResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RegistryListAllAPIDocumentsResponse: Default Response
@@ -78,7 +80,11 @@ class RegistryResource(SyncAPIResource):
         return self._get(
             "/v1/apis",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RegistryListAllAPIDocumentsResponse,
         )
@@ -93,6 +99,7 @@ class RegistryResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RegistryListAPIDocumentsResponse:
         """
         List API documents in a namespace.
@@ -103,6 +110,7 @@ class RegistryResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RegistryListAPIDocumentsResponse: Default Response
@@ -119,7 +127,11 @@ class RegistryResource(SyncAPIResource):
         return self._get(
             path_template("/v1/apis/{namespace}", **{"namespace": namespace}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RegistryListAPIDocumentsResponse,
         )
@@ -141,6 +153,7 @@ class RegistryResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RegistryCreateAPIDocumentResponse:
         """
         Create an API document.
@@ -158,6 +171,7 @@ class RegistryResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RegistryCreateAPIDocumentResponse: Default Response
@@ -190,7 +204,11 @@ class RegistryResource(SyncAPIResource):
                 registry_create_api_document_params.RegistryCreateAPIDocumentParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RegistryCreateAPIDocumentResponse,
         )
@@ -210,6 +228,7 @@ class RegistryResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RegistryUpdateAPIDocumentResponse:
         """
         Update metadata for an API document.
@@ -225,6 +244,7 @@ class RegistryResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RegistryUpdateAPIDocumentResponse: Default Response
@@ -253,7 +273,11 @@ class RegistryResource(SyncAPIResource):
                 registry_update_api_document_params.RegistryUpdateAPIDocumentParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RegistryUpdateAPIDocumentResponse,
         )
@@ -269,6 +293,7 @@ class RegistryResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RegistryDeleteAPIDocumentResponse:
         """
         Delete an API document and all versions.
@@ -280,6 +305,7 @@ class RegistryResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RegistryDeleteAPIDocumentResponse: Default Response
@@ -299,7 +325,11 @@ class RegistryResource(SyncAPIResource):
         return self._delete(
             path_template("/v1/apis/{namespace}/{slug}", **{"namespace": namespace, "slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RegistryDeleteAPIDocumentResponse,
         )
@@ -316,6 +346,7 @@ class RegistryResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> str:
         """
         Get a specific API document version.
@@ -328,6 +359,7 @@ class RegistryResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             str: Default Response
@@ -354,7 +386,11 @@ class RegistryResource(SyncAPIResource):
                 **{"namespace": namespace, "slug": slug, "semver": semver},
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=str,
         )
@@ -372,6 +408,7 @@ class RegistryResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RegistryUpdateAPIDocumentVersionResponse:
         """
         Update the registry file content for an API document version.
@@ -385,6 +422,7 @@ class RegistryResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RegistryUpdateAPIDocumentVersionResponse: Default Response
@@ -415,7 +453,11 @@ class RegistryResource(SyncAPIResource):
                 registry_update_api_document_version_params.RegistryUpdateAPIDocumentVersionParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RegistryUpdateAPIDocumentVersionResponse,
         )
@@ -432,6 +474,7 @@ class RegistryResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RegistryDeleteAPIDocumentVersionResponse:
         """
         Delete a specific API document version.
@@ -444,6 +487,7 @@ class RegistryResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RegistryDeleteAPIDocumentVersionResponse: Default Response
@@ -469,7 +513,11 @@ class RegistryResource(SyncAPIResource):
                 **{"namespace": namespace, "slug": slug, "semver": semver},
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RegistryDeleteAPIDocumentVersionResponse,
         )
@@ -486,6 +534,7 @@ class RegistryResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ManagedDocVersion:
         """
         Get metadata (uid, content shas, version sha, tags) for a specific API document version.
@@ -498,6 +547,7 @@ class RegistryResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ManagedDocVersion: Default Response
@@ -523,7 +573,11 @@ class RegistryResource(SyncAPIResource):
                 **{"namespace": namespace, "slug": slug, "semver": semver},
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ManagedDocVersion,
         )
@@ -536,12 +590,14 @@ class RegistryResource(SyncAPIResource):
         version: Version,
         document: str,
         force: bool | Omit = omit,
+        is_current: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ManagedDocVersion:
         """
         Create a new API document version.
@@ -552,10 +608,12 @@ class RegistryResource(SyncAPIResource):
             version: Body parameter.
             document: Body parameter.
             force: Body parameter.
+            is_current: Make this the current version of the document or, for a tagged version such as `1.0.0-beta`, of that tag only. Defaults to true; send false to add the version without making it current. Either way, linked SDKs build a new untagged version, and those builds can become current and sync to their repositories.
             extra_headers: Send extra headers with the request.
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ManagedDocVersion: Default Response
@@ -581,11 +639,16 @@ class RegistryResource(SyncAPIResource):
                     "version": version,
                     "document": document,
                     "force": force,
+                    "is_current": is_current,
                 },
                 registry_create_api_document_version_params.RegistryCreateAPIDocumentVersionParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ManagedDocVersion,
         )
@@ -602,6 +665,7 @@ class RegistryResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RegistryCreateAPIDocumentAccessGroupResponse:
         """
         Add an access group to an API document.
@@ -614,6 +678,7 @@ class RegistryResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RegistryCreateAPIDocumentAccessGroupResponse: Default Response
@@ -638,7 +703,11 @@ class RegistryResource(SyncAPIResource):
                 registry_create_api_document_access_group_params.RegistryCreateAPIDocumentAccessGroupParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RegistryCreateAPIDocumentAccessGroupResponse,
         )
@@ -655,6 +724,7 @@ class RegistryResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RegistryDeleteAPIDocumentAccessGroupResponse:
         """
         Remove an access group from an API document.
@@ -667,6 +737,7 @@ class RegistryResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RegistryDeleteAPIDocumentAccessGroupResponse: Default Response
@@ -691,7 +762,11 @@ class RegistryResource(SyncAPIResource):
                 registry_delete_api_document_access_group_params.RegistryDeleteAPIDocumentAccessGroupParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RegistryDeleteAPIDocumentAccessGroupResponse,
         )
@@ -715,6 +790,7 @@ class AsyncRegistryResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RegistryListAllAPIDocumentsResponse:
         """
         List all API documents across every namespace the caller can access.
@@ -724,6 +800,7 @@ class AsyncRegistryResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RegistryListAllAPIDocumentsResponse: Default Response
@@ -736,7 +813,11 @@ class AsyncRegistryResource(AsyncAPIResource):
         return await self._get(
             "/v1/apis",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RegistryListAllAPIDocumentsResponse,
         )
@@ -751,6 +832,7 @@ class AsyncRegistryResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RegistryListAPIDocumentsResponse:
         """
         List API documents in a namespace.
@@ -761,6 +843,7 @@ class AsyncRegistryResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RegistryListAPIDocumentsResponse: Default Response
@@ -777,7 +860,11 @@ class AsyncRegistryResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/apis/{namespace}", **{"namespace": namespace}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RegistryListAPIDocumentsResponse,
         )
@@ -799,6 +886,7 @@ class AsyncRegistryResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RegistryCreateAPIDocumentResponse:
         """
         Create an API document.
@@ -816,6 +904,7 @@ class AsyncRegistryResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RegistryCreateAPIDocumentResponse: Default Response
@@ -848,7 +937,11 @@ class AsyncRegistryResource(AsyncAPIResource):
                 registry_create_api_document_params.RegistryCreateAPIDocumentParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RegistryCreateAPIDocumentResponse,
         )
@@ -868,6 +961,7 @@ class AsyncRegistryResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RegistryUpdateAPIDocumentResponse:
         """
         Update metadata for an API document.
@@ -883,6 +977,7 @@ class AsyncRegistryResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RegistryUpdateAPIDocumentResponse: Default Response
@@ -911,7 +1006,11 @@ class AsyncRegistryResource(AsyncAPIResource):
                 registry_update_api_document_params.RegistryUpdateAPIDocumentParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RegistryUpdateAPIDocumentResponse,
         )
@@ -927,6 +1026,7 @@ class AsyncRegistryResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RegistryDeleteAPIDocumentResponse:
         """
         Delete an API document and all versions.
@@ -938,6 +1038,7 @@ class AsyncRegistryResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RegistryDeleteAPIDocumentResponse: Default Response
@@ -957,7 +1058,11 @@ class AsyncRegistryResource(AsyncAPIResource):
         return await self._delete(
             path_template("/v1/apis/{namespace}/{slug}", **{"namespace": namespace, "slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RegistryDeleteAPIDocumentResponse,
         )
@@ -974,6 +1079,7 @@ class AsyncRegistryResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> str:
         """
         Get a specific API document version.
@@ -986,6 +1092,7 @@ class AsyncRegistryResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             str: Default Response
@@ -1012,7 +1119,11 @@ class AsyncRegistryResource(AsyncAPIResource):
                 **{"namespace": namespace, "slug": slug, "semver": semver},
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=str,
         )
@@ -1030,6 +1141,7 @@ class AsyncRegistryResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RegistryUpdateAPIDocumentVersionResponse:
         """
         Update the registry file content for an API document version.
@@ -1043,6 +1155,7 @@ class AsyncRegistryResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RegistryUpdateAPIDocumentVersionResponse: Default Response
@@ -1073,7 +1186,11 @@ class AsyncRegistryResource(AsyncAPIResource):
                 registry_update_api_document_version_params.RegistryUpdateAPIDocumentVersionParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RegistryUpdateAPIDocumentVersionResponse,
         )
@@ -1090,6 +1207,7 @@ class AsyncRegistryResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RegistryDeleteAPIDocumentVersionResponse:
         """
         Delete a specific API document version.
@@ -1102,6 +1220,7 @@ class AsyncRegistryResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RegistryDeleteAPIDocumentVersionResponse: Default Response
@@ -1127,7 +1246,11 @@ class AsyncRegistryResource(AsyncAPIResource):
                 **{"namespace": namespace, "slug": slug, "semver": semver},
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RegistryDeleteAPIDocumentVersionResponse,
         )
@@ -1144,6 +1267,7 @@ class AsyncRegistryResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ManagedDocVersion:
         """
         Get metadata (uid, content shas, version sha, tags) for a specific API document version.
@@ -1156,6 +1280,7 @@ class AsyncRegistryResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ManagedDocVersion: Default Response
@@ -1181,7 +1306,11 @@ class AsyncRegistryResource(AsyncAPIResource):
                 **{"namespace": namespace, "slug": slug, "semver": semver},
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ManagedDocVersion,
         )
@@ -1194,12 +1323,14 @@ class AsyncRegistryResource(AsyncAPIResource):
         version: Version,
         document: str,
         force: bool | Omit = omit,
+        is_current: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ManagedDocVersion:
         """
         Create a new API document version.
@@ -1210,10 +1341,12 @@ class AsyncRegistryResource(AsyncAPIResource):
             version: Body parameter.
             document: Body parameter.
             force: Body parameter.
+            is_current: Make this the current version of the document or, for a tagged version such as `1.0.0-beta`, of that tag only. Defaults to true; send false to add the version without making it current. Either way, linked SDKs build a new untagged version, and those builds can become current and sync to their repositories.
             extra_headers: Send extra headers with the request.
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ManagedDocVersion: Default Response
@@ -1239,11 +1372,16 @@ class AsyncRegistryResource(AsyncAPIResource):
                     "version": version,
                     "document": document,
                     "force": force,
+                    "is_current": is_current,
                 },
                 registry_create_api_document_version_params.RegistryCreateAPIDocumentVersionParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ManagedDocVersion,
         )
@@ -1260,6 +1398,7 @@ class AsyncRegistryResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RegistryCreateAPIDocumentAccessGroupResponse:
         """
         Add an access group to an API document.
@@ -1272,6 +1411,7 @@ class AsyncRegistryResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RegistryCreateAPIDocumentAccessGroupResponse: Default Response
@@ -1296,7 +1436,11 @@ class AsyncRegistryResource(AsyncAPIResource):
                 registry_create_api_document_access_group_params.RegistryCreateAPIDocumentAccessGroupParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RegistryCreateAPIDocumentAccessGroupResponse,
         )
@@ -1313,6 +1457,7 @@ class AsyncRegistryResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RegistryDeleteAPIDocumentAccessGroupResponse:
         """
         Remove an access group from an API document.
@@ -1325,6 +1470,7 @@ class AsyncRegistryResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RegistryDeleteAPIDocumentAccessGroupResponse: Default Response
@@ -1349,7 +1495,11 @@ class AsyncRegistryResource(AsyncAPIResource):
                 registry_delete_api_document_access_group_params.RegistryDeleteAPIDocumentAccessGroupParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RegistryDeleteAPIDocumentAccessGroupResponse,
         )

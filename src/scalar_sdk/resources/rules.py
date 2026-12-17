@@ -51,6 +51,7 @@ class RulesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RuleListRulesetsResponse:
         """
         List all rulesets in a namespace.
@@ -61,6 +62,7 @@ class RulesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RuleListRulesetsResponse: Default Response
@@ -77,7 +79,11 @@ class RulesResource(SyncAPIResource):
         return self._get(
             path_template("/v1/rulesets/{namespace}", **{"namespace": namespace}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RuleListRulesetsResponse,
         )
@@ -97,6 +103,7 @@ class RulesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> UID:
         """
         Create a rule in a namespace.
@@ -112,6 +119,7 @@ class RulesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             UID: Default Response
@@ -141,7 +149,11 @@ class RulesResource(SyncAPIResource):
                 rule_create_ruleset_params.RuleCreateRulesetParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=UID,
         )
@@ -162,6 +174,7 @@ class RulesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RuleUpdateRulesetResponse:
         """
         Update rule metadata by slug.
@@ -178,6 +191,7 @@ class RulesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RuleUpdateRulesetResponse: Default Response
@@ -207,7 +221,11 @@ class RulesResource(SyncAPIResource):
                 rule_update_ruleset_params.RuleUpdateRulesetParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RuleUpdateRulesetResponse,
         )
@@ -223,6 +241,7 @@ class RulesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RuleDeleteRulesetResponse:
         """
         Delete a rule by slug.
@@ -234,6 +253,7 @@ class RulesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RuleDeleteRulesetResponse: Default Response
@@ -253,7 +273,11 @@ class RulesResource(SyncAPIResource):
         return self._delete(
             path_template("/v1/rulesets/{namespace}/{slug}", **{"namespace": namespace, "slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RuleDeleteRulesetResponse,
         )
@@ -269,6 +293,7 @@ class RulesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> str:
         """
         Get a rule document by slug.
@@ -280,6 +305,7 @@ class RulesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             str: Default Response
@@ -300,7 +326,11 @@ class RulesResource(SyncAPIResource):
         return self._get(
             path_template("/v1/rulesets/{namespace}/{slug}", **{"namespace": namespace, "slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=str,
         )
@@ -317,6 +347,7 @@ class RulesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RuleCreateRulesetAccessGroupResponse:
         """
         Grant an access group to a rule.
@@ -329,6 +360,7 @@ class RulesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RuleCreateRulesetAccessGroupResponse: Default Response
@@ -353,7 +385,11 @@ class RulesResource(SyncAPIResource):
                 rule_create_ruleset_access_group_params.RuleCreateRulesetAccessGroupParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RuleCreateRulesetAccessGroupResponse,
         )
@@ -370,6 +406,7 @@ class RulesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RuleDeleteRulesetAccessGroupResponse:
         """
         Remove an access group from a rule.
@@ -382,6 +419,7 @@ class RulesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RuleDeleteRulesetAccessGroupResponse: Default Response
@@ -406,7 +444,11 @@ class RulesResource(SyncAPIResource):
                 rule_delete_ruleset_access_group_params.RuleDeleteRulesetAccessGroupParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RuleDeleteRulesetAccessGroupResponse,
         )
@@ -431,6 +473,7 @@ class AsyncRulesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RuleListRulesetsResponse:
         """
         List all rulesets in a namespace.
@@ -441,6 +484,7 @@ class AsyncRulesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RuleListRulesetsResponse: Default Response
@@ -457,7 +501,11 @@ class AsyncRulesResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/rulesets/{namespace}", **{"namespace": namespace}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RuleListRulesetsResponse,
         )
@@ -477,6 +525,7 @@ class AsyncRulesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> UID:
         """
         Create a rule in a namespace.
@@ -492,6 +541,7 @@ class AsyncRulesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             UID: Default Response
@@ -521,7 +571,11 @@ class AsyncRulesResource(AsyncAPIResource):
                 rule_create_ruleset_params.RuleCreateRulesetParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=UID,
         )
@@ -542,6 +596,7 @@ class AsyncRulesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RuleUpdateRulesetResponse:
         """
         Update rule metadata by slug.
@@ -558,6 +613,7 @@ class AsyncRulesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RuleUpdateRulesetResponse: Default Response
@@ -587,7 +643,11 @@ class AsyncRulesResource(AsyncAPIResource):
                 rule_update_ruleset_params.RuleUpdateRulesetParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RuleUpdateRulesetResponse,
         )
@@ -603,6 +663,7 @@ class AsyncRulesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RuleDeleteRulesetResponse:
         """
         Delete a rule by slug.
@@ -614,6 +675,7 @@ class AsyncRulesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RuleDeleteRulesetResponse: Default Response
@@ -633,7 +695,11 @@ class AsyncRulesResource(AsyncAPIResource):
         return await self._delete(
             path_template("/v1/rulesets/{namespace}/{slug}", **{"namespace": namespace, "slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RuleDeleteRulesetResponse,
         )
@@ -649,6 +715,7 @@ class AsyncRulesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> str:
         """
         Get a rule document by slug.
@@ -660,6 +727,7 @@ class AsyncRulesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             str: Default Response
@@ -680,7 +748,11 @@ class AsyncRulesResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/rulesets/{namespace}/{slug}", **{"namespace": namespace, "slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=str,
         )
@@ -697,6 +769,7 @@ class AsyncRulesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RuleCreateRulesetAccessGroupResponse:
         """
         Grant an access group to a rule.
@@ -709,6 +782,7 @@ class AsyncRulesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RuleCreateRulesetAccessGroupResponse: Default Response
@@ -733,7 +807,11 @@ class AsyncRulesResource(AsyncAPIResource):
                 rule_create_ruleset_access_group_params.RuleCreateRulesetAccessGroupParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RuleCreateRulesetAccessGroupResponse,
         )
@@ -750,6 +828,7 @@ class AsyncRulesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RuleDeleteRulesetAccessGroupResponse:
         """
         Remove an access group from a rule.
@@ -762,6 +841,7 @@ class AsyncRulesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RuleDeleteRulesetAccessGroupResponse: Default Response
@@ -786,7 +866,11 @@ class AsyncRulesResource(AsyncAPIResource):
                 rule_delete_ruleset_access_group_params.RuleDeleteRulesetAccessGroupParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=RuleDeleteRulesetAccessGroupResponse,
         )

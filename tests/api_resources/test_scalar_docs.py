@@ -43,6 +43,7 @@ class TestScalarDocs:
     @smoke_case("scalarDocs.listProjects:all", operation="listProjects", path="/v1/docs")
     def test_method_list_projects_with_all_params(self) -> None:
         scalar_doc = client.scalar_docs.list_projects(
+            cursor="UakgbKJ5m9gl0JDMbcJqL",
             limit=20,
         )
 
@@ -66,6 +67,7 @@ class TestScalarDocs:
                 "workspace_uuid": "{12345678-1234-4234-8234-123456789abc}",
                 "repo_uuid": "{abcdef01-1234-4234-8234-123456789abc}",
             },
+            gitlab_repository={"id": 278964},
         )
 
     @smoke_case("scalarDocs.retrieveProject:single", operation="retrieveProject", path="/v1/docs/{slug}")
@@ -110,6 +112,7 @@ class TestScalarDocs:
         scalar_doc = client.scalar_docs.publish_project(
             slug="acme-docs",
             commit_sha="0123456789abcdef0123456789abcdef01234567",
+            upload_uid="x",
             preview=False,
             config_path="scalar.config.json",
         )

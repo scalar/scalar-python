@@ -42,6 +42,7 @@ class MembersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> MemberListResponse:
         """
         List the members of the current team, along with the invites still outstanding.
@@ -51,6 +52,7 @@ class MembersResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             MemberListResponse: Default Response
@@ -63,7 +65,11 @@ class MembersResource(SyncAPIResource):
         return self._get(
             "/v1/teams/members",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=MemberListResponse,
         )
@@ -79,6 +85,7 @@ class MembersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> MemberUpdateResponse:
         """
         Change what a member of the current team is allowed to do.
@@ -90,6 +97,7 @@ class MembersResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             MemberUpdateResponse: Default Response
@@ -111,7 +119,11 @@ class MembersResource(SyncAPIResource):
                 member_update_params.MemberUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=MemberUpdateResponse,
         )
@@ -126,6 +138,7 @@ class MembersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> MemberDeleteResponse:
         """
         Remove someone from the current team.
@@ -136,6 +149,7 @@ class MembersResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             MemberDeleteResponse: Default Response
@@ -152,7 +166,11 @@ class MembersResource(SyncAPIResource):
         return self._delete(
             path_template("/v1/teams/members/{uid}", **{"uid": uid}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=MemberDeleteResponse,
         )
@@ -176,6 +194,7 @@ class AsyncMembersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> MemberListResponse:
         """
         List the members of the current team, along with the invites still outstanding.
@@ -185,6 +204,7 @@ class AsyncMembersResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             MemberListResponse: Default Response
@@ -197,7 +217,11 @@ class AsyncMembersResource(AsyncAPIResource):
         return await self._get(
             "/v1/teams/members",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=MemberListResponse,
         )
@@ -213,6 +237,7 @@ class AsyncMembersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> MemberUpdateResponse:
         """
         Change what a member of the current team is allowed to do.
@@ -224,6 +249,7 @@ class AsyncMembersResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             MemberUpdateResponse: Default Response
@@ -245,7 +271,11 @@ class AsyncMembersResource(AsyncAPIResource):
                 member_update_params.MemberUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=MemberUpdateResponse,
         )
@@ -260,6 +290,7 @@ class AsyncMembersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> MemberDeleteResponse:
         """
         Remove someone from the current team.
@@ -270,6 +301,7 @@ class AsyncMembersResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             MemberDeleteResponse: Default Response
@@ -286,7 +318,11 @@ class AsyncMembersResource(AsyncAPIResource):
         return await self._delete(
             path_template("/v1/teams/members/{uid}", **{"uid": uid}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=MemberDeleteResponse,
         )

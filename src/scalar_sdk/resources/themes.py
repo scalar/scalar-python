@@ -43,6 +43,7 @@ class ThemesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ThemeListResponse:
         """
         List all team themes.
@@ -52,6 +53,7 @@ class ThemesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ThemeListResponse: Default Response
@@ -64,7 +66,11 @@ class ThemesResource(SyncAPIResource):
         return self._get(
             "/v1/themes",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ThemeListResponse,
         )
@@ -82,6 +88,7 @@ class ThemesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> UID:
         """
         Create a team theme.
@@ -95,6 +102,7 @@ class ThemesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             UID: Default Response
@@ -120,7 +128,11 @@ class ThemesResource(SyncAPIResource):
                 theme_create_params.ThemeCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=UID,
         )
@@ -137,6 +149,7 @@ class ThemesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ThemeUpdateResponse:
         """
         Update theme metadata.
@@ -149,6 +162,7 @@ class ThemesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ThemeUpdateResponse: Default Response
@@ -172,7 +186,11 @@ class ThemesResource(SyncAPIResource):
                 theme_update_params.ThemeUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ThemeUpdateResponse,
         )
@@ -188,6 +206,7 @@ class ThemesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ThemeReplaceDocumentResponse:
         """
         Replace the theme document.
@@ -199,6 +218,7 @@ class ThemesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ThemeReplaceDocumentResponse: Default Response
@@ -220,7 +240,11 @@ class ThemesResource(SyncAPIResource):
                 theme_replace_document_params.ThemeReplaceDocumentParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ThemeReplaceDocumentResponse,
         )
@@ -235,6 +259,7 @@ class ThemesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ThemeDeleteResponse:
         """
         Delete a theme by slug.
@@ -245,6 +270,7 @@ class ThemesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ThemeDeleteResponse: Default Response
@@ -261,7 +287,11 @@ class ThemesResource(SyncAPIResource):
         return self._delete(
             path_template("/v1/themes/{slug}", **{"slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ThemeDeleteResponse,
         )
@@ -276,6 +306,7 @@ class ThemesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> str:
         """
         Get the theme document by slug.
@@ -286,6 +317,7 @@ class ThemesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             str: Default Response
@@ -303,7 +335,11 @@ class ThemesResource(SyncAPIResource):
         return self._get(
             path_template("/v1/themes/{slug}", **{"slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=str,
         )
@@ -327,6 +363,7 @@ class AsyncThemesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ThemeListResponse:
         """
         List all team themes.
@@ -336,6 +373,7 @@ class AsyncThemesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ThemeListResponse: Default Response
@@ -348,7 +386,11 @@ class AsyncThemesResource(AsyncAPIResource):
         return await self._get(
             "/v1/themes",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ThemeListResponse,
         )
@@ -366,6 +408,7 @@ class AsyncThemesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> UID:
         """
         Create a team theme.
@@ -379,6 +422,7 @@ class AsyncThemesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             UID: Default Response
@@ -404,7 +448,11 @@ class AsyncThemesResource(AsyncAPIResource):
                 theme_create_params.ThemeCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=UID,
         )
@@ -421,6 +469,7 @@ class AsyncThemesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ThemeUpdateResponse:
         """
         Update theme metadata.
@@ -433,6 +482,7 @@ class AsyncThemesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ThemeUpdateResponse: Default Response
@@ -456,7 +506,11 @@ class AsyncThemesResource(AsyncAPIResource):
                 theme_update_params.ThemeUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ThemeUpdateResponse,
         )
@@ -472,6 +526,7 @@ class AsyncThemesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ThemeReplaceDocumentResponse:
         """
         Replace the theme document.
@@ -483,6 +538,7 @@ class AsyncThemesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ThemeReplaceDocumentResponse: Default Response
@@ -504,7 +560,11 @@ class AsyncThemesResource(AsyncAPIResource):
                 theme_replace_document_params.ThemeReplaceDocumentParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ThemeReplaceDocumentResponse,
         )
@@ -519,6 +579,7 @@ class AsyncThemesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ThemeDeleteResponse:
         """
         Delete a theme by slug.
@@ -529,6 +590,7 @@ class AsyncThemesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ThemeDeleteResponse: Default Response
@@ -545,7 +607,11 @@ class AsyncThemesResource(AsyncAPIResource):
         return await self._delete(
             path_template("/v1/themes/{slug}", **{"slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ThemeDeleteResponse,
         )
@@ -560,6 +626,7 @@ class AsyncThemesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> str:
         """
         Get the theme document by slug.
@@ -570,6 +637,7 @@ class AsyncThemesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             str: Default Response
@@ -587,7 +655,11 @@ class AsyncThemesResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/themes/{slug}", **{"slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=str,
         )

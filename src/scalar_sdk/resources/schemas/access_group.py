@@ -44,6 +44,7 @@ class AccessGroupResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccessGroupCreateResponse:
         """
         Add an access group to a schema.
@@ -56,6 +57,7 @@ class AccessGroupResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccessGroupCreateResponse: Default Response
@@ -80,7 +82,11 @@ class AccessGroupResource(SyncAPIResource):
                 access_group_create_params.AccessGroupCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccessGroupCreateResponse,
         )
@@ -97,6 +103,7 @@ class AccessGroupResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccessGroupDeleteResponse:
         """
         Remove an access group from a schema.
@@ -109,6 +116,7 @@ class AccessGroupResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccessGroupDeleteResponse: Default Response
@@ -133,7 +141,11 @@ class AccessGroupResource(SyncAPIResource):
                 access_group_delete_params.AccessGroupDeleteParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccessGroupDeleteResponse,
         )
@@ -160,6 +172,7 @@ class AsyncAccessGroupResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccessGroupCreateResponse:
         """
         Add an access group to a schema.
@@ -172,6 +185,7 @@ class AsyncAccessGroupResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccessGroupCreateResponse: Default Response
@@ -196,7 +210,11 @@ class AsyncAccessGroupResource(AsyncAPIResource):
                 access_group_create_params.AccessGroupCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccessGroupCreateResponse,
         )
@@ -213,6 +231,7 @@ class AsyncAccessGroupResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccessGroupDeleteResponse:
         """
         Remove an access group from a schema.
@@ -225,6 +244,7 @@ class AsyncAccessGroupResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccessGroupDeleteResponse: Default Response
@@ -249,7 +269,11 @@ class AsyncAccessGroupResource(AsyncAPIResource):
                 access_group_delete_params.AccessGroupDeleteParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccessGroupDeleteResponse,
         )
