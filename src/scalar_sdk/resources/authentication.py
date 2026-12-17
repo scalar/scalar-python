@@ -92,7 +92,7 @@ class AuthenticationResource(SyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> User:
         """
-        Get the authenticated user, including their available teams and theme.
+        Get the authenticated user, including their available teams and theme, and the team and role this token acts with.
 
         Args:
             extra_headers: Send extra headers with the request.
@@ -192,7 +192,7 @@ class AsyncAuthenticationResource(AsyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> User:
         """
-        Get the authenticated user, including their available teams and theme.
+        Get the authenticated user, including their available teams and theme, and the team and role this token acts with.
 
         Args:
             extra_headers: Send extra headers with the request.

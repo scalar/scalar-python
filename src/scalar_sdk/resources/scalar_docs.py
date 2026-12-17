@@ -212,6 +212,7 @@ class ScalarDocsResource(SyncAPIResource):
     def list_projects(
         self,
         *,
+        cursor: str | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -222,9 +223,10 @@ class ScalarDocsResource(SyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> ScalarDocListProjectsResponse:
         """
-        List every docs project on the team.
+        List the docs projects on the team, a page of 50 at a time unless `limit` says otherwise: send the `nextCursor` of a page as `cursor` to get the next one.
 
         Args:
+            cursor: The `nextCursor` of the previous page, to continue after it.
             limit: Query parameter.
             extra_headers: Send extra headers with the request.
             extra_query: Send extra query parameters with the request.
@@ -248,7 +250,9 @@ class ScalarDocsResource(SyncAPIResource):
                 extra_body=extra_body,
                 timeout=timeout,
                 max_retries=max_retries,
-                query=maybe_transform({"limit": limit}, scalar_doc_list_projects_params.ScalarDocListProjectsParams),
+                query=maybe_transform(
+                    {"cursor": cursor, "limit": limit}, scalar_doc_list_projects_params.ScalarDocListProjectsParams
+                ),
             ),
             cast_to=ScalarDocListProjectsResponse,
         )
@@ -498,6 +502,7 @@ class ScalarDocsResource(SyncAPIResource):
         slug: str,
         *,
         commit_sha: Union[Literal[""], str] | Omit = omit,
+        upload_uid: str | Omit = omit,
         preview: bool | Omit = omit,
         config_path: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -509,13 +514,14 @@ class ScalarDocsResource(SyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> ScalarDocPublishProjectResponse:
         """
-        Start a build and deploy. The returned `publishUid` identifies the publish record.
+        Start a build and deploy of the tracked branch, of `commitSha`, or of the archive uploaded as `uploadUid`. The returned `publishUid` identifies the publish record.
 
         Args:
             slug: Path parameter.
             commit_sha: Body parameter.
+            upload_uid: Build the archive of an upload from `createDocsUpload` instead of the repository. An upload is published once, and sending the same request again returns the same publish, unless it failed or was cancelled. To publish again, open a new upload. When Scalar hosts the repository, a production publish also replaces the content of the tracked branch with the archive, and a preview leaves the branch alone. Not together with `commitSha`.
             preview: Body parameter.
-            config_path: Body parameter.
+            config_path: The config file to build from, relative to the root of the repository or of the archive. For a repository it defaults to the path saved in the project's settings, otherwise to `scalar.config.json`.
             extra_headers: Send extra headers with the request.
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
@@ -539,6 +545,7 @@ class ScalarDocsResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "commit_sha": commit_sha,
+                    "upload_uid": upload_uid,
                     "preview": preview,
                     "config_path": config_path,
                 },
@@ -935,6 +942,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
     async def list_projects(
         self,
         *,
+        cursor: str | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -945,9 +953,10 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> ScalarDocListProjectsResponse:
         """
-        List every docs project on the team.
+        List the docs projects on the team, a page of 50 at a time unless `limit` says otherwise: send the `nextCursor` of a page as `cursor` to get the next one.
 
         Args:
+            cursor: The `nextCursor` of the previous page, to continue after it.
             limit: Query parameter.
             extra_headers: Send extra headers with the request.
             extra_query: Send extra query parameters with the request.
@@ -972,7 +981,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
                 timeout=timeout,
                 max_retries=max_retries,
                 query=await async_maybe_transform(
-                    {"limit": limit}, scalar_doc_list_projects_params.ScalarDocListProjectsParams
+                    {"cursor": cursor, "limit": limit}, scalar_doc_list_projects_params.ScalarDocListProjectsParams
                 ),
             ),
             cast_to=ScalarDocListProjectsResponse,
@@ -1223,6 +1232,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         slug: str,
         *,
         commit_sha: Union[Literal[""], str] | Omit = omit,
+        upload_uid: str | Omit = omit,
         preview: bool | Omit = omit,
         config_path: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -1234,13 +1244,14 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> ScalarDocPublishProjectResponse:
         """
-        Start a build and deploy. The returned `publishUid` identifies the publish record.
+        Start a build and deploy of the tracked branch, of `commitSha`, or of the archive uploaded as `uploadUid`. The returned `publishUid` identifies the publish record.
 
         Args:
             slug: Path parameter.
             commit_sha: Body parameter.
+            upload_uid: Build the archive of an upload from `createDocsUpload` instead of the repository. An upload is published once, and sending the same request again returns the same publish, unless it failed or was cancelled. To publish again, open a new upload. When Scalar hosts the repository, a production publish also replaces the content of the tracked branch with the archive, and a preview leaves the branch alone. Not together with `commitSha`.
             preview: Body parameter.
-            config_path: Body parameter.
+            config_path: The config file to build from, relative to the root of the repository or of the archive. For a repository it defaults to the path saved in the project's settings, otherwise to `scalar.config.json`.
             extra_headers: Send extra headers with the request.
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
@@ -1264,6 +1275,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "commit_sha": commit_sha,
+                    "upload_uid": upload_uid,
                     "preview": preview,
                     "config_path": config_path,
                 },

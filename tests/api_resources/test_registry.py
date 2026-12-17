@@ -141,6 +141,7 @@ class TestRegistry:
             version="1.2.0",
             document='{"openapi":"3.1.0","info":{"title":"Acme API","version":"1.2.0"},"paths":{}}',
             force=False,
+            is_current=True,
         )
 
     @smoke_case(
