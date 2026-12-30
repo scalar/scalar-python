@@ -15,6 +15,8 @@ import email.utils
 from urllib.parse import urlencode
 from types import TracebackType
 from random import random
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import field, dataclass
 from typing import (
     TYPE_CHECKING,
@@ -22,7 +24,9 @@ from typing import (
     Dict,
     List,
     Type,
+    Tuple,
     Union,
+    FrozenSet,
     Generic,
     Mapping,
     TypeVar,
@@ -57,6 +61,7 @@ from ._types import (
     ResponseT,
     AnyMapping,
     PostParser,
+    AuthTokenProvider,
     BinaryTypes,
     RequestFiles,
     HttpxSendArgs,
@@ -579,6 +584,30 @@ async def _aread_body(response: httpx.Response, *, capped: bool, deadline: float
     body.store()
 
 
+# Each request attempt's resolved credentials, keyed by client and option, while one is being built.
+# The auth properties are read several times for one request (the headers, an operation's own
+# selection, the configured check), and a token provider must run once per attempt, not once per read.
+_RESOLVED_CREDENTIALS: ContextVar[Optional[Dict[Tuple[int, str], Optional[str]]]] = ContextVar(
+    "_RESOLVED_CREDENTIALS", default=None
+)
+
+# The token providers being called right now, by identity. A provider that fetches its token through
+# the client it serves (an OAuth token request) builds a request, which reads the credential again:
+# without this, that read would call the provider again, and so on until `RecursionError`. Keyed by
+# the provider rather than the client so a `copy()`, which shares the provider, is covered too.
+_PROVIDERS_IN_CALL: ContextVar[FrozenSet[int]] = ContextVar("_PROVIDERS_IN_CALL", default=frozenset())
+
+
+@contextmanager
+def _credentials_resolved_once() -> Iterator[None]:
+    """Calls each token provider at most once inside the block, which builds one request attempt."""
+    token = _RESOLVED_CREDENTIALS.set({})
+    try:
+        yield
+    finally:
+        _RESOLVED_CREDENTIALS.reset(token)
+
+
 @dataclass
 class SchemeCredentials:
     """The credential one security scheme puts on a request, split by where it is sent."""
@@ -1037,6 +1066,46 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
     def _auth_by_scheme(self) -> dict[str, SchemeCredentials]:
         """The credentials each security scheme is sent with, by the scheme's name in the document."""
         return {}
+
+    def _resolve_credential(self, name: str, value: Union[str, AuthTokenProvider, None]) -> Optional[str]:
+        """
+        The credential a client option holds: the string itself, or what its token provider returns.
+
+        A provider is called each time the credential is applied, so a rotating or fetched token needs
+        no new client. Inside a request attempt it is called once however often the attempt reads the
+        credential, and again on each retry. `None` from it leaves the credential unset. Providers are
+        synchronous: an awaitable is refused rather than sent as text. A provider that makes a request
+        through this client (an OAuth token request) sees the credential unset on that request rather
+        than being called again.
+        """
+        if value is None or isinstance(value, str):
+            return value
+        resolved_credentials = _RESOLVED_CREDENTIALS.get()
+        key = (id(self), name)
+        if resolved_credentials is not None and key in resolved_credentials:
+            return resolved_credentials[key]
+        in_call = _PROVIDERS_IN_CALL.get()
+        if id(value) in in_call:
+            # Read again while the provider is still producing it: the request the provider is making
+            # goes out without this credential, as a token request should.
+            return None
+        token = _PROVIDERS_IN_CALL.set(in_call | {id(value)})
+        try:
+            resolved: object = value()
+        finally:
+            _PROVIDERS_IN_CALL.reset(token)
+        if resolved is None or isinstance(resolved, str):
+            if resolved_credentials is not None:
+                resolved_credentials[key] = resolved
+            return resolved
+        if inspect.iscoroutine(resolved):
+            # Closed so the interpreter does not also warn that it was never awaited.
+            resolved.close()
+        if inspect.isawaitable(resolved):
+            raise TypeError(f"The `{name}` token provider returned an awaitable; it must return a `str` or `None`")
+        raise TypeError(
+            f"Expected the `{name}` token provider to return a `str` or `None`, got {type(resolved).__name__}"
+        )
 
     def _select_auth(self, security: SecurityOptions) -> SchemeCredentials:
         """
@@ -1959,7 +2028,8 @@ class SyncAPIClient(BaseClient[httpx.Client, Stream[Any]]):
             options = self._prepare_options(options)
 
             remaining_retries = max_retries - retries_taken
-            request = self._build_request(options, retries_taken=retries_taken)
+            with _credentials_resolved_once():
+                request = self._build_request(options, retries_taken=retries_taken)
             self._prepare_request(request)
 
             custom_auth = self._custom_auth(options.security)
@@ -2609,7 +2679,8 @@ class AsyncAPIClient(BaseClient[httpx.AsyncClient, AsyncStream[Any]]):
             options = await self._prepare_options(options)
 
             remaining_retries = max_retries - retries_taken
-            request = self._build_request(options, retries_taken=retries_taken)
+            with _credentials_resolved_once():
+                request = self._build_request(options, retries_taken=retries_taken)
             await self._prepare_request(request)
 
             custom_auth = self._custom_auth(options.security)

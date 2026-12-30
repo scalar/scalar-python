@@ -19,6 +19,7 @@ from ._types import (
     Transport,
     ProxiesTypes,
     RequestOptions,
+    AuthTokenProvider,
     not_given,
 )
 from ._utils import is_given, is_mapping_t, get_async_library
@@ -71,14 +72,14 @@ __all__ = ["Scalar", "AsyncScalar", "Client", "AsyncClient", "Timeout", "Transpo
 
 class Scalar(SyncAPIClient):
     # client options
-    bearer_auth: str | None
-    o_auth2: str | None
+    _bearer_auth_credential: str | AuthTokenProvider | None
+    _o_auth2_credential: str | AuthTokenProvider | None
 
     def __init__(
         self,
         *,
-        bearer_auth: str | None = None,
-        o_auth2: str | None = None,
+        bearer_auth: str | AuthTokenProvider | None = None,
+        o_auth2: str | AuthTokenProvider | None = None,
         base_url: str | httpx.URL | None = None,
         timeout: float | Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
@@ -111,10 +112,10 @@ class Scalar(SyncAPIClient):
         """
         if bearer_auth is None:
             bearer_auth = os.environ.get("BEARER_AUTH")
-        self.bearer_auth = bearer_auth
+        self._bearer_auth_credential = bearer_auth
         if o_auth2 is None:
             o_auth2 = os.environ.get("SCALAR_OAUTH_TOKEN")
-        self.o_auth2 = o_auth2
+        self._o_auth2_credential = o_auth2
         if base_url is None:
             base_url = os.environ.get("SCALAR_BASE_URL")
         if base_url is None:
@@ -228,6 +229,32 @@ class Scalar(SyncAPIClient):
         return Querystring(array_format="comma")
 
     @property
+    def bearer_auth(self) -> str | None:
+        """The `bearer_auth` credential: the string given, or what its token provider returns now."""
+        return self._resolve_credential("bearer_auth", self._bearer_auth_credential)
+
+    @bearer_auth.setter
+    def bearer_auth(self, value: str | AuthTokenProvider | None) -> None:
+        self._bearer_auth_credential = value
+
+    @bearer_auth.deleter
+    def bearer_auth(self) -> None:
+        del self._bearer_auth_credential
+
+    @property
+    def o_auth2(self) -> str | None:
+        """The `o_auth2` credential: the string given, or what its token provider returns now."""
+        return self._resolve_credential("o_auth2", self._o_auth2_credential)
+
+    @o_auth2.setter
+    def o_auth2(self, value: str | AuthTokenProvider | None) -> None:
+        self._o_auth2_credential = value
+
+    @o_auth2.deleter
+    def o_auth2(self) -> None:
+        del self._o_auth2_credential
+
+    @property
     @override
     def auth_headers(self) -> dict[str, str]:
         return {
@@ -265,14 +292,14 @@ class Scalar(SyncAPIClient):
 
     @property
     def _bearer_auth_header_auth(self) -> dict[str, str]:
-        value = self.bearer_auth
+        value = self._resolve_credential("bearer_auth", self._bearer_auth_credential)
         if value is None:
             return {}
         return {"Authorization": f"Bearer {value}"}
 
     @property
     def _o_auth2_header_auth(self) -> dict[str, str]:
-        value = self.o_auth2
+        value = self._resolve_credential("o_auth2", self._o_auth2_credential)
         if value is None:
             return {}
         return {"Authorization": f"Bearer {value}"}
@@ -303,8 +330,8 @@ class Scalar(SyncAPIClient):
     def copy(
         self,
         *,
-        bearer_auth: str | None = None,
-        o_auth2: str | None = None,
+        bearer_auth: str | AuthTokenProvider | None = None,
+        o_auth2: str | AuthTokenProvider | None = None,
         base_url: str | httpx.URL | None = None,
         timeout: float | Timeout | None | NotGiven = not_given,
         http_client: httpx.Client | None = None,
@@ -333,8 +360,8 @@ class Scalar(SyncAPIClient):
             params = set_default_query
         http_client = http_client or self._client
         return self.__class__(
-            bearer_auth=bearer_auth or self.bearer_auth,
-            o_auth2=o_auth2 or self.o_auth2,
+            bearer_auth=bearer_auth or self._bearer_auth_credential,
+            o_auth2=o_auth2 or self._o_auth2_credential,
             base_url=base_url or self.base_url,
             timeout=self.timeout if isinstance(timeout, NotGiven) else timeout,
             http_client=http_client,
@@ -372,14 +399,14 @@ class Scalar(SyncAPIClient):
 
 class AsyncScalar(AsyncAPIClient):
     # client options
-    bearer_auth: str | None
-    o_auth2: str | None
+    _bearer_auth_credential: str | AuthTokenProvider | None
+    _o_auth2_credential: str | AuthTokenProvider | None
 
     def __init__(
         self,
         *,
-        bearer_auth: str | None = None,
-        o_auth2: str | None = None,
+        bearer_auth: str | AuthTokenProvider | None = None,
+        o_auth2: str | AuthTokenProvider | None = None,
         base_url: str | httpx.URL | None = None,
         timeout: float | Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
@@ -412,10 +439,10 @@ class AsyncScalar(AsyncAPIClient):
         """
         if bearer_auth is None:
             bearer_auth = os.environ.get("BEARER_AUTH")
-        self.bearer_auth = bearer_auth
+        self._bearer_auth_credential = bearer_auth
         if o_auth2 is None:
             o_auth2 = os.environ.get("SCALAR_OAUTH_TOKEN")
-        self.o_auth2 = o_auth2
+        self._o_auth2_credential = o_auth2
         if base_url is None:
             base_url = os.environ.get("SCALAR_BASE_URL")
         if base_url is None:
@@ -529,6 +556,32 @@ class AsyncScalar(AsyncAPIClient):
         return Querystring(array_format="comma")
 
     @property
+    def bearer_auth(self) -> str | None:
+        """The `bearer_auth` credential: the string given, or what its token provider returns now."""
+        return self._resolve_credential("bearer_auth", self._bearer_auth_credential)
+
+    @bearer_auth.setter
+    def bearer_auth(self, value: str | AuthTokenProvider | None) -> None:
+        self._bearer_auth_credential = value
+
+    @bearer_auth.deleter
+    def bearer_auth(self) -> None:
+        del self._bearer_auth_credential
+
+    @property
+    def o_auth2(self) -> str | None:
+        """The `o_auth2` credential: the string given, or what its token provider returns now."""
+        return self._resolve_credential("o_auth2", self._o_auth2_credential)
+
+    @o_auth2.setter
+    def o_auth2(self, value: str | AuthTokenProvider | None) -> None:
+        self._o_auth2_credential = value
+
+    @o_auth2.deleter
+    def o_auth2(self) -> None:
+        del self._o_auth2_credential
+
+    @property
     @override
     def auth_headers(self) -> dict[str, str]:
         return {
@@ -566,14 +619,14 @@ class AsyncScalar(AsyncAPIClient):
 
     @property
     def _bearer_auth_header_auth(self) -> dict[str, str]:
-        value = self.bearer_auth
+        value = self._resolve_credential("bearer_auth", self._bearer_auth_credential)
         if value is None:
             return {}
         return {"Authorization": f"Bearer {value}"}
 
     @property
     def _o_auth2_header_auth(self) -> dict[str, str]:
-        value = self.o_auth2
+        value = self._resolve_credential("o_auth2", self._o_auth2_credential)
         if value is None:
             return {}
         return {"Authorization": f"Bearer {value}"}
@@ -604,8 +657,8 @@ class AsyncScalar(AsyncAPIClient):
     def copy(
         self,
         *,
-        bearer_auth: str | None = None,
-        o_auth2: str | None = None,
+        bearer_auth: str | AuthTokenProvider | None = None,
+        o_auth2: str | AuthTokenProvider | None = None,
         base_url: str | httpx.URL | None = None,
         timeout: float | Timeout | None | NotGiven = not_given,
         http_client: httpx.AsyncClient | None = None,
@@ -634,8 +687,8 @@ class AsyncScalar(AsyncAPIClient):
             params = set_default_query
         http_client = http_client or self._client
         return self.__class__(
-            bearer_auth=bearer_auth or self.bearer_auth,
-            o_auth2=o_auth2 or self.o_auth2,
+            bearer_auth=bearer_auth or self._bearer_auth_credential,
+            o_auth2=o_auth2 or self._o_auth2_credential,
             base_url=base_url or self.base_url,
             timeout=self.timeout if isinstance(timeout, NotGiven) else timeout,
             http_client=http_client,

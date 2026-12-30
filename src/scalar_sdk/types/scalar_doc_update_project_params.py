@@ -27,3 +27,6 @@ class ScalarDocUpdateProjectParams(TypedDict, total=False):
     agent_enabled: Annotated[bool, PropertyInfo(alias="agentEnabled")]
 
     analytics_enabled: Annotated[bool, PropertyInfo(alias="analyticsEnabled")]
+
+    promotion: Literal["automatic", "manual"]
+    """When a build a dependency caused goes live: `automatic` on its own, `manual` when `rollbackDocsPublish` sets it live. A value equal to the team's policy for production is not stored, so the project keeps following the team."""

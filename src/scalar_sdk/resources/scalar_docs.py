@@ -388,6 +388,7 @@ class ScalarDocsResource(SyncAPIResource):
         active_theme_id: Nanoid | Omit = omit,
         agent_enabled: bool | Omit = omit,
         analytics_enabled: bool | Omit = omit,
+        promotion: Literal["automatic", "manual"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -408,6 +409,7 @@ class ScalarDocsResource(SyncAPIResource):
             active_theme_id: Body parameter.
             agent_enabled: Body parameter.
             analytics_enabled: Body parameter.
+            promotion: When a build a dependency caused goes live: `automatic` on its own, `manual` when `rollbackDocsPublish` sets it live. A value equal to the team's policy for production is not stored, so the project keeps following the team.
             extra_headers: Send extra headers with the request.
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
@@ -437,6 +439,7 @@ class ScalarDocsResource(SyncAPIResource):
                     "active_theme_id": active_theme_id,
                     "agent_enabled": agent_enabled,
                     "analytics_enabled": analytics_enabled,
+                    "promotion": promotion,
                 },
                 scalar_doc_update_project_params.ScalarDocUpdateProjectParams,
             ),
@@ -1118,6 +1121,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         active_theme_id: Nanoid | Omit = omit,
         agent_enabled: bool | Omit = omit,
         analytics_enabled: bool | Omit = omit,
+        promotion: Literal["automatic", "manual"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1138,6 +1142,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
             active_theme_id: Body parameter.
             agent_enabled: Body parameter.
             analytics_enabled: Body parameter.
+            promotion: When a build a dependency caused goes live: `automatic` on its own, `manual` when `rollbackDocsPublish` sets it live. A value equal to the team's policy for production is not stored, so the project keeps following the team.
             extra_headers: Send extra headers with the request.
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
@@ -1167,6 +1172,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
                     "active_theme_id": active_theme_id,
                     "agent_enabled": agent_enabled,
                     "analytics_enabled": analytics_enabled,
+                    "promotion": promotion,
                 },
                 scalar_doc_update_project_params.ScalarDocUpdateProjectParams,
             ),
