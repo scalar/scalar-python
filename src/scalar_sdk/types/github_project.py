@@ -26,6 +26,8 @@ class GithubProject(BaseModel):
 
     active_deployment: Optional[ActiveDeployment] = FieldInfo(alias="activeDeployment", default=None)
 
+    privacy_revision: Optional[str] = FieldInfo(alias="privacyRevision", default=None)
+
     last_published: Optional[Timestamp] = FieldInfo(alias="lastPublished", default=None)
 
     last_published_uid: Optional[str] = FieldInfo(alias="lastPublishedUid", default=None)
@@ -49,6 +51,8 @@ class GithubProject(BaseModel):
     chat_insights_enabled: bool = FieldInfo(alias="chatInsightsEnabled")
 
     access_groups: object = FieldInfo(alias="accessGroups")
+
+    sign_in_expiry_seconds: Optional[int] = FieldInfo(alias="signInExpirySeconds", default=None)
 
     slug: Slug
 

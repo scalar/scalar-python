@@ -45,6 +45,7 @@ class InvitesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> InviteMemberResponse:
         """
         Invite someone to the current team by email.
@@ -56,6 +57,7 @@ class InvitesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             InviteMemberResponse: Default Response
@@ -78,7 +80,11 @@ class InvitesResource(SyncAPIResource):
                 invite_member_params.InviteMemberParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=InviteMemberResponse,
         )
@@ -93,6 +99,7 @@ class InvitesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> InviteResendResponse:
         """
         Send the invite email again.
@@ -103,6 +110,7 @@ class InvitesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             InviteResendResponse: Default Response
@@ -119,7 +127,11 @@ class InvitesResource(SyncAPIResource):
         return self._patch(
             path_template("/v1/teams/invites/{uid}", **{"uid": uid}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=InviteResendResponse,
         )
@@ -134,6 +146,7 @@ class InvitesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> InviteCancelResponse:
         """
         Withdraw an invite that has not been accepted.
@@ -144,6 +157,7 @@ class InvitesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             InviteCancelResponse: Default Response
@@ -160,7 +174,11 @@ class InvitesResource(SyncAPIResource):
         return self._delete(
             path_template("/v1/teams/invites/{uid}", **{"uid": uid}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=InviteCancelResponse,
         )
@@ -186,6 +204,7 @@ class AsyncInvitesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> InviteMemberResponse:
         """
         Invite someone to the current team by email.
@@ -197,6 +216,7 @@ class AsyncInvitesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             InviteMemberResponse: Default Response
@@ -219,7 +239,11 @@ class AsyncInvitesResource(AsyncAPIResource):
                 invite_member_params.InviteMemberParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=InviteMemberResponse,
         )
@@ -234,6 +258,7 @@ class AsyncInvitesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> InviteResendResponse:
         """
         Send the invite email again.
@@ -244,6 +269,7 @@ class AsyncInvitesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             InviteResendResponse: Default Response
@@ -260,7 +286,11 @@ class AsyncInvitesResource(AsyncAPIResource):
         return await self._patch(
             path_template("/v1/teams/invites/{uid}", **{"uid": uid}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=InviteResendResponse,
         )
@@ -275,6 +305,7 @@ class AsyncInvitesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> InviteCancelResponse:
         """
         Withdraw an invite that has not been accepted.
@@ -285,6 +316,7 @@ class AsyncInvitesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             InviteCancelResponse: Default Response
@@ -301,7 +333,11 @@ class AsyncInvitesResource(AsyncAPIResource):
         return await self._delete(
             path_template("/v1/teams/invites/{uid}", **{"uid": uid}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=InviteCancelResponse,
         )

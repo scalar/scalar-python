@@ -43,6 +43,7 @@ class DomainsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> DomainCreateResponse:
         """
         Allow an exact email domain in a group. Requires docs edit permission. A group supports up to 1000 domains.
@@ -54,6 +55,7 @@ class DomainsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             DomainCreateResponse: Default Response
@@ -75,7 +77,11 @@ class DomainsResource(SyncAPIResource):
                 domain_create_params.DomainCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=DomainCreateResponse,
         )
@@ -91,6 +97,7 @@ class DomainsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> DomainDeleteResponse:
         """
         Remove an exact email domain from a group. Requires docs edit permission. Other allowed domains and emails are preserved.
@@ -102,6 +109,7 @@ class DomainsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             DomainDeleteResponse: Default Response
@@ -123,7 +131,11 @@ class DomainsResource(SyncAPIResource):
                 domain_delete_params.DomainDeleteParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=DomainDeleteResponse,
         )
@@ -149,6 +161,7 @@ class AsyncDomainsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> DomainCreateResponse:
         """
         Allow an exact email domain in a group. Requires docs edit permission. A group supports up to 1000 domains.
@@ -160,6 +173,7 @@ class AsyncDomainsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             DomainCreateResponse: Default Response
@@ -181,7 +195,11 @@ class AsyncDomainsResource(AsyncAPIResource):
                 domain_create_params.DomainCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=DomainCreateResponse,
         )
@@ -197,6 +215,7 @@ class AsyncDomainsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> DomainDeleteResponse:
         """
         Remove an exact email domain from a group. Requires docs edit permission. Other allowed domains and emails are preserved.
@@ -208,6 +227,7 @@ class AsyncDomainsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             DomainDeleteResponse: Default Response
@@ -229,7 +249,11 @@ class AsyncDomainsResource(AsyncAPIResource):
                 domain_delete_params.DomainDeleteParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=DomainDeleteResponse,
         )

@@ -47,6 +47,15 @@ AnyMapping = Mapping[str, object]
 ModelT = TypeVar("ModelT", bound=pydantic.BaseModel)
 _T = TypeVar("_T")
 
+AuthTokenProvider = Callable[[], Optional[str]]
+"""
+A zero-argument function a credential client option accepts in place of the string.
+
+The client calls it each time it applies the credential (once per request attempt, retries
+included), so a rotating or fetched token needs no new client. Returning `None` leaves the
+credential unset.
+"""
+
 ArrayFormat = Literal["comma", "repeat", "indices", "brackets"]
 NestedFormat = Literal["dots", "brackets"]
 
@@ -125,6 +134,7 @@ class RequestOptions(TypedDict, total=False):
     idempotency_key: str
     follow_redirects: bool
     security: SecurityOptions
+    body_option_reserved: Sequence[str]
 
 
 # Sentinel class used until PEP 0661 is accepted

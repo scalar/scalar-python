@@ -32,3 +32,5 @@ class SdkBuildParams(TypedDict, total=False):
             "dart",
         ]
     ]
+
+    config: str

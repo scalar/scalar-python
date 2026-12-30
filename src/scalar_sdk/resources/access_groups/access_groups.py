@@ -59,6 +59,7 @@ class AccessGroupsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccessGroupCreateResponse:
         """
         Create a group for the current team. Requires docs edit permission and the access groups billing feature. Domains are exact email domains, without wildcards or implicit subdomain matching.
@@ -71,6 +72,7 @@ class AccessGroupsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccessGroupCreateResponse: Default Response
@@ -91,7 +93,11 @@ class AccessGroupsResource(SyncAPIResource):
                 access_group_create_params.AccessGroupCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccessGroupCreateResponse,
         )
@@ -106,6 +112,7 @@ class AccessGroupsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccessGroupRetrieveResponse:
         """
         Get a group and its email and domain allowlists by slug.
@@ -116,6 +123,7 @@ class AccessGroupsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccessGroupRetrieveResponse: Default Response
@@ -132,7 +140,11 @@ class AccessGroupsResource(SyncAPIResource):
         return self._get(
             path_template("/v1/access-groups/{slug}", **{"slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccessGroupRetrieveResponse,
         )
@@ -149,6 +161,7 @@ class AccessGroupsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccessGroupUpdateResponse:
         """
         Update group metadata. Requires docs edit permission. After changing the slug, use the new slug in subsequent requests.
@@ -161,6 +174,7 @@ class AccessGroupsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccessGroupUpdateResponse: Default Response
@@ -184,7 +198,11 @@ class AccessGroupsResource(SyncAPIResource):
                 access_group_update_params.AccessGroupUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccessGroupUpdateResponse,
         )
@@ -199,6 +217,7 @@ class AccessGroupsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccessGroupDeleteResponse:
         """
         Delete a group and remove its project assignments. Requires docs edit permission.
@@ -209,6 +228,7 @@ class AccessGroupsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccessGroupDeleteResponse: Default Response
@@ -225,7 +245,11 @@ class AccessGroupsResource(SyncAPIResource):
         return self._delete(
             path_template("/v1/access-groups/{slug}", **{"slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccessGroupDeleteResponse,
         )
@@ -256,6 +280,7 @@ class AsyncAccessGroupsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccessGroupCreateResponse:
         """
         Create a group for the current team. Requires docs edit permission and the access groups billing feature. Domains are exact email domains, without wildcards or implicit subdomain matching.
@@ -268,6 +293,7 @@ class AsyncAccessGroupsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccessGroupCreateResponse: Default Response
@@ -288,7 +314,11 @@ class AsyncAccessGroupsResource(AsyncAPIResource):
                 access_group_create_params.AccessGroupCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccessGroupCreateResponse,
         )
@@ -303,6 +333,7 @@ class AsyncAccessGroupsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccessGroupRetrieveResponse:
         """
         Get a group and its email and domain allowlists by slug.
@@ -313,6 +344,7 @@ class AsyncAccessGroupsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccessGroupRetrieveResponse: Default Response
@@ -329,7 +361,11 @@ class AsyncAccessGroupsResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/access-groups/{slug}", **{"slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccessGroupRetrieveResponse,
         )
@@ -346,6 +382,7 @@ class AsyncAccessGroupsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccessGroupUpdateResponse:
         """
         Update group metadata. Requires docs edit permission. After changing the slug, use the new slug in subsequent requests.
@@ -358,6 +395,7 @@ class AsyncAccessGroupsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccessGroupUpdateResponse: Default Response
@@ -381,7 +419,11 @@ class AsyncAccessGroupsResource(AsyncAPIResource):
                 access_group_update_params.AccessGroupUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccessGroupUpdateResponse,
         )
@@ -396,6 +438,7 @@ class AsyncAccessGroupsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccessGroupDeleteResponse:
         """
         Delete a group and remove its project assignments. Requires docs edit permission.
@@ -406,6 +449,7 @@ class AsyncAccessGroupsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccessGroupDeleteResponse: Default Response
@@ -422,7 +466,11 @@ class AsyncAccessGroupsResource(AsyncAPIResource):
         return await self._delete(
             path_template("/v1/access-groups/{slug}", **{"slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccessGroupDeleteResponse,
         )

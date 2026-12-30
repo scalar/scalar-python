@@ -46,6 +46,7 @@ class LoginPortalsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> LoginPortalRetrieveResponse:
         """
         Get a login portal by slug.
@@ -56,6 +57,7 @@ class LoginPortalsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             LoginPortalRetrieveResponse: Default Response
@@ -72,7 +74,11 @@ class LoginPortalsResource(SyncAPIResource):
         return self._get(
             path_template("/v1/login-portals/{slug}", **{"slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=LoginPortalRetrieveResponse,
         )
@@ -88,6 +94,7 @@ class LoginPortalsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> LoginPortalUpdateResponse:
         """
         Update metadata for a login portal.
@@ -99,6 +106,7 @@ class LoginPortalsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             LoginPortalUpdateResponse: Default Response
@@ -119,7 +127,11 @@ class LoginPortalsResource(SyncAPIResource):
                 login_portal_update_params.LoginPortalUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=LoginPortalUpdateResponse,
         )
@@ -134,6 +146,7 @@ class LoginPortalsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> LoginPortalDeleteResponse:
         """
         Delete a login portal.
@@ -144,6 +157,7 @@ class LoginPortalsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             LoginPortalDeleteResponse: Default Response
@@ -160,7 +174,11 @@ class LoginPortalsResource(SyncAPIResource):
         return self._delete(
             path_template("/v1/login-portals/{slug}", **{"slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=LoginPortalDeleteResponse,
         )
@@ -178,6 +196,7 @@ class LoginPortalsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> UID:
         """
         Create a login portal for the current team.
@@ -191,6 +210,7 @@ class LoginPortalsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             UID: Default Response
@@ -244,7 +264,11 @@ class LoginPortalsResource(SyncAPIResource):
                 login_portal_create_params.LoginPortalCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=UID,
         )
@@ -258,6 +282,7 @@ class LoginPortalsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> LoginPortalListResponse:
         """
         List all login portals for the current team.
@@ -267,6 +292,7 @@ class LoginPortalsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             LoginPortalListResponse: Default Response
@@ -279,7 +305,11 @@ class LoginPortalsResource(SyncAPIResource):
         return self._get(
             "/v1/login-portals",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=LoginPortalListResponse,
         )
@@ -304,6 +334,7 @@ class AsyncLoginPortalsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> LoginPortalRetrieveResponse:
         """
         Get a login portal by slug.
@@ -314,6 +345,7 @@ class AsyncLoginPortalsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             LoginPortalRetrieveResponse: Default Response
@@ -330,7 +362,11 @@ class AsyncLoginPortalsResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/login-portals/{slug}", **{"slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=LoginPortalRetrieveResponse,
         )
@@ -346,6 +382,7 @@ class AsyncLoginPortalsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> LoginPortalUpdateResponse:
         """
         Update metadata for a login portal.
@@ -357,6 +394,7 @@ class AsyncLoginPortalsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             LoginPortalUpdateResponse: Default Response
@@ -377,7 +415,11 @@ class AsyncLoginPortalsResource(AsyncAPIResource):
                 login_portal_update_params.LoginPortalUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=LoginPortalUpdateResponse,
         )
@@ -392,6 +434,7 @@ class AsyncLoginPortalsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> LoginPortalDeleteResponse:
         """
         Delete a login portal.
@@ -402,6 +445,7 @@ class AsyncLoginPortalsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             LoginPortalDeleteResponse: Default Response
@@ -418,7 +462,11 @@ class AsyncLoginPortalsResource(AsyncAPIResource):
         return await self._delete(
             path_template("/v1/login-portals/{slug}", **{"slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=LoginPortalDeleteResponse,
         )
@@ -436,6 +484,7 @@ class AsyncLoginPortalsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> UID:
         """
         Create a login portal for the current team.
@@ -449,6 +498,7 @@ class AsyncLoginPortalsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             UID: Default Response
@@ -502,7 +552,11 @@ class AsyncLoginPortalsResource(AsyncAPIResource):
                 login_portal_create_params.LoginPortalCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=UID,
         )
@@ -516,6 +570,7 @@ class AsyncLoginPortalsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> LoginPortalListResponse:
         """
         List all login portals for the current team.
@@ -525,6 +580,7 @@ class AsyncLoginPortalsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             LoginPortalListResponse: Default Response
@@ -537,7 +593,11 @@ class AsyncLoginPortalsResource(AsyncAPIResource):
         return await self._get(
             "/v1/login-portals",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=LoginPortalListResponse,
         )

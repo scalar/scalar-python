@@ -19,6 +19,7 @@ from ._types import (
     Transport,
     ProxiesTypes,
     RequestOptions,
+    AuthTokenProvider,
     not_given,
 )
 from ._utils import is_given, is_mapping_t, get_async_library
@@ -26,7 +27,6 @@ from ._compat import cached_property
 from ._exceptions import APIStatusError
 from ._models import SecurityOptions
 from ._base_client import (
-    DEFAULT_MAX_RETRIES,
     AuthLocations,
     SchemeCredentials,
     SyncAPIClient,
@@ -72,22 +72,26 @@ __all__ = ["Scalar", "AsyncScalar", "Client", "AsyncClient", "Timeout", "Transpo
 
 class Scalar(SyncAPIClient):
     # client options
-    bearer_auth: str | None
-    o_auth2: str | None
+    _bearer_auth_credential: str | AuthTokenProvider | None
+    _o_auth2_credential: str | AuthTokenProvider | None
 
     def __init__(
         self,
         *,
-        bearer_auth: str | None = None,
-        o_auth2: str | None = None,
+        bearer_auth: str | AuthTokenProvider | None = None,
+        o_auth2: str | AuthTokenProvider | None = None,
         base_url: str | httpx.URL | None = None,
         timeout: float | Timeout | None | NotGiven = not_given,
-        max_retries: int = DEFAULT_MAX_RETRIES,
-        default_headers: Mapping[str, str] | None = None,
+        max_retries: int | NotGiven = not_given,
+        default_headers: Mapping[str, str | Omit] | None = None,
         default_query: Mapping[str, object] | None = None,
         # Configure a custom httpx client.
         # We provide a `DefaultHttpxClient` class that you can pass to retain the default values we use for `limits` & `timeout`.
         # The SDK follows redirects itself, whatever the client's `follow_redirects` says.
+        # `send` is called with `stream=True` and returns a response whose body is not read yet: a `send` override
+        # that reads `.text` or `.json()` fails every request with an `APIConnectionError` caused by
+        # `httpx.ResponseNotRead`. To log or inspect traffic, pass
+        # `event_hooks={"response": [...]}` and read only the status and headers there.
         # See the [httpx documentation](https://www.python-httpx.org/api/#client) for more details.
         http_client: httpx.Client | None = None,
         # Enable or disable schema validation for data returned by the API.
@@ -108,10 +112,10 @@ class Scalar(SyncAPIClient):
         """
         if bearer_auth is None:
             bearer_auth = os.environ.get("BEARER_AUTH")
-        self.bearer_auth = bearer_auth
+        self._bearer_auth_credential = bearer_auth
         if o_auth2 is None:
             o_auth2 = os.environ.get("SCALAR_OAUTH_TOKEN")
-        self.o_auth2 = o_auth2
+        self._o_auth2_credential = o_auth2
         if base_url is None:
             base_url = os.environ.get("SCALAR_BASE_URL")
         if base_url is None:
@@ -123,7 +127,9 @@ class Scalar(SyncAPIClient):
                 colon = line.find(":")
                 if colon >= 0:
                     parsed[line[:colon].strip()] = line[colon + 1 :].strip()
-            default_headers = {**parsed, **(default_headers if is_mapping_t(default_headers) else {})}
+            given = default_headers if is_mapping_t(default_headers) else {}
+            given_names = {name.lower() for name in given}
+            default_headers = {**{k: v for k, v in parsed.items() if k.lower() not in given_names}, **given}
         super().__init__(
             version=__version__,
             base_url=base_url,
@@ -223,6 +229,32 @@ class Scalar(SyncAPIClient):
         return Querystring(array_format="comma")
 
     @property
+    def bearer_auth(self) -> str | None:
+        """The `bearer_auth` credential: the string given, or what its token provider returns now."""
+        return self._resolve_credential("bearer_auth", self._bearer_auth_credential)
+
+    @bearer_auth.setter
+    def bearer_auth(self, value: str | AuthTokenProvider | None) -> None:
+        self._bearer_auth_credential = value
+
+    @bearer_auth.deleter
+    def bearer_auth(self) -> None:
+        del self._bearer_auth_credential
+
+    @property
+    def o_auth2(self) -> str | None:
+        """The `o_auth2` credential: the string given, or what its token provider returns now."""
+        return self._resolve_credential("o_auth2", self._o_auth2_credential)
+
+    @o_auth2.setter
+    def o_auth2(self, value: str | AuthTokenProvider | None) -> None:
+        self._o_auth2_credential = value
+
+    @o_auth2.deleter
+    def o_auth2(self) -> None:
+        del self._o_auth2_credential
+
+    @property
     @override
     def auth_headers(self) -> dict[str, str]:
         return {
@@ -253,18 +285,21 @@ class Scalar(SyncAPIClient):
     @property
     @override
     def _auth_locations(self) -> AuthLocations:
-        return AuthLocations(headers=frozenset({"authorization"}))
+        return AuthLocations(
+            headers=frozenset({"authorization"}),
+            scheme_headers={"BearerAuth": frozenset({"authorization"}), "OAuth2": frozenset({"authorization"})},
+        )
 
     @property
     def _bearer_auth_header_auth(self) -> dict[str, str]:
-        value = self.bearer_auth
+        value = self._resolve_credential("bearer_auth", self._bearer_auth_credential)
         if value is None:
             return {}
         return {"Authorization": f"Bearer {value}"}
 
     @property
     def _o_auth2_header_auth(self) -> dict[str, str]:
-        value = self.o_auth2
+        value = self._resolve_credential("o_auth2", self._o_auth2_credential)
         if value is None:
             return {}
         return {"Authorization": f"Bearer {value}"}
@@ -286,9 +321,7 @@ class Scalar(SyncAPIClient):
         params: Mapping[str, object],
         cookies: Mapping[str, str],
     ) -> None:
-        if headers.get("Authorization"):
-            return
-        if isinstance(custom_headers.get("Authorization"), Omit):
+        if self._header_given("Authorization", headers, custom_headers):
             return
         raise TypeError(
             '"Could not resolve authentication method. Expected either bearer_auth or o_auth2 to be set. Or for the `Authorization` headers to be explicitly omitted"'
@@ -297,14 +330,14 @@ class Scalar(SyncAPIClient):
     def copy(
         self,
         *,
-        bearer_auth: str | None = None,
-        o_auth2: str | None = None,
+        bearer_auth: str | AuthTokenProvider | None = None,
+        o_auth2: str | AuthTokenProvider | None = None,
         base_url: str | httpx.URL | None = None,
         timeout: float | Timeout | None | NotGiven = not_given,
         http_client: httpx.Client | None = None,
         max_retries: int | NotGiven = not_given,
-        default_headers: Mapping[str, str] | None = None,
-        set_default_headers: Mapping[str, str] | None = None,
+        default_headers: Mapping[str, str | Omit] | None = None,
+        set_default_headers: Mapping[str, str | Omit] | None = None,
         default_query: Mapping[str, object] | None = None,
         set_default_query: Mapping[str, object] | None = None,
         _extra_kwargs: Mapping[str, Any] = {},
@@ -316,7 +349,8 @@ class Scalar(SyncAPIClient):
             raise ValueError("The `default_query` and `set_default_query` arguments are mutually exclusive")
         headers = self._custom_headers
         if default_headers is not None:
-            headers = {**headers, **default_headers}
+            replaced = {name.lower() for name in default_headers}
+            headers = {**{k: v for k, v in headers.items() if k.lower() not in replaced}, **default_headers}
         elif set_default_headers is not None:
             headers = set_default_headers
         params = self._custom_query
@@ -326,12 +360,14 @@ class Scalar(SyncAPIClient):
             params = set_default_query
         http_client = http_client or self._client
         return self.__class__(
-            bearer_auth=bearer_auth or self.bearer_auth,
-            o_auth2=o_auth2 or self.o_auth2,
+            bearer_auth=bearer_auth or self._bearer_auth_credential,
+            o_auth2=o_auth2 or self._o_auth2_credential,
             base_url=base_url or self.base_url,
             timeout=self.timeout if isinstance(timeout, NotGiven) else timeout,
             http_client=http_client,
-            max_retries=max_retries if is_given(max_retries) else self.max_retries,
+            max_retries=max_retries
+            if is_given(max_retries)
+            else (self.max_retries if self._max_retries_given else not_given),
             default_headers=headers,
             default_query=params,
             _strict_response_validation=self._strict_response_validation,
@@ -363,22 +399,26 @@ class Scalar(SyncAPIClient):
 
 class AsyncScalar(AsyncAPIClient):
     # client options
-    bearer_auth: str | None
-    o_auth2: str | None
+    _bearer_auth_credential: str | AuthTokenProvider | None
+    _o_auth2_credential: str | AuthTokenProvider | None
 
     def __init__(
         self,
         *,
-        bearer_auth: str | None = None,
-        o_auth2: str | None = None,
+        bearer_auth: str | AuthTokenProvider | None = None,
+        o_auth2: str | AuthTokenProvider | None = None,
         base_url: str | httpx.URL | None = None,
         timeout: float | Timeout | None | NotGiven = not_given,
-        max_retries: int = DEFAULT_MAX_RETRIES,
-        default_headers: Mapping[str, str] | None = None,
+        max_retries: int | NotGiven = not_given,
+        default_headers: Mapping[str, str | Omit] | None = None,
         default_query: Mapping[str, object] | None = None,
         # Configure a custom httpx client.
         # We provide a `DefaultAsyncHttpxClient` class that you can pass to retain the default values we use for `limits` & `timeout`.
         # The SDK follows redirects itself, whatever the client's `follow_redirects` says.
+        # `send` is called with `stream=True` and returns a response whose body is not read yet: a `send` override
+        # that reads `.text` or `.json()` fails every request with an `APIConnectionError` caused by
+        # `httpx.ResponseNotRead`. To log or inspect traffic, pass
+        # `event_hooks={"response": [...]}` and read only the status and headers there.
         # See the [httpx documentation](https://www.python-httpx.org/api/#asyncclient) for more details.
         http_client: httpx.AsyncClient | None = None,
         # Enable or disable schema validation for data returned by the API.
@@ -399,10 +439,10 @@ class AsyncScalar(AsyncAPIClient):
         """
         if bearer_auth is None:
             bearer_auth = os.environ.get("BEARER_AUTH")
-        self.bearer_auth = bearer_auth
+        self._bearer_auth_credential = bearer_auth
         if o_auth2 is None:
             o_auth2 = os.environ.get("SCALAR_OAUTH_TOKEN")
-        self.o_auth2 = o_auth2
+        self._o_auth2_credential = o_auth2
         if base_url is None:
             base_url = os.environ.get("SCALAR_BASE_URL")
         if base_url is None:
@@ -414,7 +454,9 @@ class AsyncScalar(AsyncAPIClient):
                 colon = line.find(":")
                 if colon >= 0:
                     parsed[line[:colon].strip()] = line[colon + 1 :].strip()
-            default_headers = {**parsed, **(default_headers if is_mapping_t(default_headers) else {})}
+            given = default_headers if is_mapping_t(default_headers) else {}
+            given_names = {name.lower() for name in given}
+            default_headers = {**{k: v for k, v in parsed.items() if k.lower() not in given_names}, **given}
         super().__init__(
             version=__version__,
             base_url=base_url,
@@ -514,6 +556,32 @@ class AsyncScalar(AsyncAPIClient):
         return Querystring(array_format="comma")
 
     @property
+    def bearer_auth(self) -> str | None:
+        """The `bearer_auth` credential: the string given, or what its token provider returns now."""
+        return self._resolve_credential("bearer_auth", self._bearer_auth_credential)
+
+    @bearer_auth.setter
+    def bearer_auth(self, value: str | AuthTokenProvider | None) -> None:
+        self._bearer_auth_credential = value
+
+    @bearer_auth.deleter
+    def bearer_auth(self) -> None:
+        del self._bearer_auth_credential
+
+    @property
+    def o_auth2(self) -> str | None:
+        """The `o_auth2` credential: the string given, or what its token provider returns now."""
+        return self._resolve_credential("o_auth2", self._o_auth2_credential)
+
+    @o_auth2.setter
+    def o_auth2(self, value: str | AuthTokenProvider | None) -> None:
+        self._o_auth2_credential = value
+
+    @o_auth2.deleter
+    def o_auth2(self) -> None:
+        del self._o_auth2_credential
+
+    @property
     @override
     def auth_headers(self) -> dict[str, str]:
         return {
@@ -544,18 +612,21 @@ class AsyncScalar(AsyncAPIClient):
     @property
     @override
     def _auth_locations(self) -> AuthLocations:
-        return AuthLocations(headers=frozenset({"authorization"}))
+        return AuthLocations(
+            headers=frozenset({"authorization"}),
+            scheme_headers={"BearerAuth": frozenset({"authorization"}), "OAuth2": frozenset({"authorization"})},
+        )
 
     @property
     def _bearer_auth_header_auth(self) -> dict[str, str]:
-        value = self.bearer_auth
+        value = self._resolve_credential("bearer_auth", self._bearer_auth_credential)
         if value is None:
             return {}
         return {"Authorization": f"Bearer {value}"}
 
     @property
     def _o_auth2_header_auth(self) -> dict[str, str]:
-        value = self.o_auth2
+        value = self._resolve_credential("o_auth2", self._o_auth2_credential)
         if value is None:
             return {}
         return {"Authorization": f"Bearer {value}"}
@@ -577,9 +648,7 @@ class AsyncScalar(AsyncAPIClient):
         params: Mapping[str, object],
         cookies: Mapping[str, str],
     ) -> None:
-        if headers.get("Authorization"):
-            return
-        if isinstance(custom_headers.get("Authorization"), Omit):
+        if self._header_given("Authorization", headers, custom_headers):
             return
         raise TypeError(
             '"Could not resolve authentication method. Expected either bearer_auth or o_auth2 to be set. Or for the `Authorization` headers to be explicitly omitted"'
@@ -588,14 +657,14 @@ class AsyncScalar(AsyncAPIClient):
     def copy(
         self,
         *,
-        bearer_auth: str | None = None,
-        o_auth2: str | None = None,
+        bearer_auth: str | AuthTokenProvider | None = None,
+        o_auth2: str | AuthTokenProvider | None = None,
         base_url: str | httpx.URL | None = None,
         timeout: float | Timeout | None | NotGiven = not_given,
         http_client: httpx.AsyncClient | None = None,
         max_retries: int | NotGiven = not_given,
-        default_headers: Mapping[str, str] | None = None,
-        set_default_headers: Mapping[str, str] | None = None,
+        default_headers: Mapping[str, str | Omit] | None = None,
+        set_default_headers: Mapping[str, str | Omit] | None = None,
         default_query: Mapping[str, object] | None = None,
         set_default_query: Mapping[str, object] | None = None,
         _extra_kwargs: Mapping[str, Any] = {},
@@ -607,7 +676,8 @@ class AsyncScalar(AsyncAPIClient):
             raise ValueError("The `default_query` and `set_default_query` arguments are mutually exclusive")
         headers = self._custom_headers
         if default_headers is not None:
-            headers = {**headers, **default_headers}
+            replaced = {name.lower() for name in default_headers}
+            headers = {**{k: v for k, v in headers.items() if k.lower() not in replaced}, **default_headers}
         elif set_default_headers is not None:
             headers = set_default_headers
         params = self._custom_query
@@ -617,12 +687,14 @@ class AsyncScalar(AsyncAPIClient):
             params = set_default_query
         http_client = http_client or self._client
         return self.__class__(
-            bearer_auth=bearer_auth or self.bearer_auth,
-            o_auth2=o_auth2 or self.o_auth2,
+            bearer_auth=bearer_auth or self._bearer_auth_credential,
+            o_auth2=o_auth2 or self._o_auth2_credential,
             base_url=base_url or self.base_url,
             timeout=self.timeout if isinstance(timeout, NotGiven) else timeout,
             http_client=http_client,
-            max_retries=max_retries if is_given(max_retries) else self.max_retries,
+            max_retries=max_retries
+            if is_given(max_retries)
+            else (self.max_retries if self._max_retries_given else not_given),
             default_headers=headers,
             default_query=params,
             _strict_response_validation=self._strict_response_validation,

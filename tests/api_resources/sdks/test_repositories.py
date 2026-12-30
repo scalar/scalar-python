@@ -13,7 +13,6 @@ class TestRepositories:
             uid="UakgbKJ5m9gl0JDMbcJqL",
             language="typescript",
             repository_id=123456789,
-            base_branch="main",
         )
 
     @smoke_case("sdks.repositories.link:all", operation="link", path="/v1/sdks/{uid}/repositories")

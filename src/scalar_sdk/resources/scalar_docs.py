@@ -64,6 +64,7 @@ class ScalarDocsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ScalarDocListGuidesResponse:
         """
         List all guide projects.
@@ -73,6 +74,7 @@ class ScalarDocsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ScalarDocListGuidesResponse: Default Response
@@ -85,7 +87,11 @@ class ScalarDocsResource(SyncAPIResource):
         return self._get(
             "/v1/guides",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ScalarDocListGuidesResponse,
         )
@@ -104,6 +110,7 @@ class ScalarDocsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ScalarDocCreateGuideResponse:
         """
         Create a guide project.
@@ -118,6 +125,7 @@ class ScalarDocsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ScalarDocCreateGuideResponse: Default Response
@@ -145,7 +153,11 @@ class ScalarDocsResource(SyncAPIResource):
                 scalar_doc_create_guide_params.ScalarDocCreateGuideParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ScalarDocCreateGuideResponse,
         )
@@ -160,6 +172,7 @@ class ScalarDocsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ScalarDocPublishGuideResponse:
         """
         Start a new publish process.
@@ -170,6 +183,7 @@ class ScalarDocsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ScalarDocPublishGuideResponse: Default Response
@@ -186,7 +200,11 @@ class ScalarDocsResource(SyncAPIResource):
         return self._post(
             path_template("/v1/guides/{slug}/publish", **{"slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ScalarDocPublishGuideResponse,
         )
@@ -194,6 +212,7 @@ class ScalarDocsResource(SyncAPIResource):
     def list_projects(
         self,
         *,
+        cursor: str | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -201,16 +220,19 @@ class ScalarDocsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ScalarDocListProjectsResponse:
         """
-        List every docs project on the team.
+        List the docs projects on the team, a page of 50 at a time unless `limit` says otherwise: send the `nextCursor` of a page as `cursor` to get the next one.
 
         Args:
+            cursor: The `nextCursor` of the previous page, to continue after it.
             limit: Query parameter.
             extra_headers: Send extra headers with the request.
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ScalarDocListProjectsResponse: Default Response
@@ -227,7 +249,10 @@ class ScalarDocsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
-                query=maybe_transform({"limit": limit}, scalar_doc_list_projects_params.ScalarDocListProjectsParams),
+                max_retries=max_retries,
+                query=maybe_transform(
+                    {"cursor": cursor, "limit": limit}, scalar_doc_list_projects_params.ScalarDocListProjectsParams
+                ),
             ),
             cast_to=ScalarDocListProjectsResponse,
         )
@@ -239,15 +264,17 @@ class ScalarDocsResource(SyncAPIResource):
         slug: Slug | Omit = omit,
         is_private: bool | Omit = omit,
         blank: bool | Omit = omit,
-        provider: Literal["forgejo", "github", "bitbucket"],
+        provider: Literal["forgejo", "github", "bitbucket", "gitlab"],
         github_repository: scalar_doc_create_project_params.GithubRepository | Omit = omit,
         bitbucket_repository: scalar_doc_create_project_params.BitbucketRepository | Omit = omit,
+        gitlab_repository: scalar_doc_create_project_params.GitlabRepository | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> DocsProject:
         """
         Create a docs project. Omit `provider` to have Scalar host the repository.
@@ -260,10 +287,12 @@ class ScalarDocsResource(SyncAPIResource):
             provider: Body parameter.
             github_repository: Body parameter.
             bitbucket_repository: Body parameter.
+            gitlab_repository: Body parameter.
             extra_headers: Send extra headers with the request.
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             DocsProject: Default Response
@@ -287,11 +316,16 @@ class ScalarDocsResource(SyncAPIResource):
                     "provider": provider,
                     "github_repository": github_repository,
                     "bitbucket_repository": bitbucket_repository,
+                    "gitlab_repository": gitlab_repository,
                 },
                 scalar_doc_create_project_params.ScalarDocCreateProjectParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=DocsProject,
         )
@@ -306,6 +340,7 @@ class ScalarDocsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> DocsProject:
         """
         Get a single docs project by its slug.
@@ -316,6 +351,7 @@ class ScalarDocsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             DocsProject: Default Response
@@ -332,7 +368,11 @@ class ScalarDocsResource(SyncAPIResource):
         return self._get(
             path_template("/v1/docs/{slug}", **{"slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=DocsProject,
         )
@@ -348,12 +388,14 @@ class ScalarDocsResource(SyncAPIResource):
         active_theme_id: Nanoid | Omit = omit,
         agent_enabled: bool | Omit = omit,
         analytics_enabled: bool | Omit = omit,
+        promotion: Literal["automatic", "manual"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ScalarDocUpdateProjectResponse:
         """
         Update project settings. Set `isPrivate` with `accessGroups` to put the site behind a login.
@@ -367,10 +409,12 @@ class ScalarDocsResource(SyncAPIResource):
             active_theme_id: Body parameter.
             agent_enabled: Body parameter.
             analytics_enabled: Body parameter.
+            promotion: When a build a dependency caused goes live: `automatic` on its own, `manual` when `rollbackDocsPublish` sets it live. A value equal to the team's policy for production is not stored, so the project keeps following the team.
             extra_headers: Send extra headers with the request.
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ScalarDocUpdateProjectResponse: Default Response
@@ -395,11 +439,16 @@ class ScalarDocsResource(SyncAPIResource):
                     "active_theme_id": active_theme_id,
                     "agent_enabled": agent_enabled,
                     "analytics_enabled": analytics_enabled,
+                    "promotion": promotion,
                 },
                 scalar_doc_update_project_params.ScalarDocUpdateProjectParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ScalarDocUpdateProjectResponse,
         )
@@ -414,6 +463,7 @@ class ScalarDocsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ScalarDocDeleteProjectResponse:
         """
         Delete a docs project, its deploys, its publish records and its cached builds.
@@ -424,6 +474,7 @@ class ScalarDocsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ScalarDocDeleteProjectResponse: Default Response
@@ -440,7 +491,11 @@ class ScalarDocsResource(SyncAPIResource):
         return self._delete(
             path_template("/v1/docs/{slug}", **{"slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ScalarDocDeleteProjectResponse,
         )
@@ -449,7 +504,8 @@ class ScalarDocsResource(SyncAPIResource):
         self,
         slug: str,
         *,
-        commit_sha: str | Omit = omit,
+        commit_sha: Union[Literal[""], str] | Omit = omit,
+        upload_uid: str | Omit = omit,
         preview: bool | Omit = omit,
         config_path: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -458,19 +514,22 @@ class ScalarDocsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ScalarDocPublishProjectResponse:
         """
-        Start a build and deploy. The returned `publishUid` identifies the publish record.
+        Start a build and deploy of the tracked branch, of `commitSha`, or of the archive uploaded as `uploadUid`. The returned `publishUid` identifies the publish record.
 
         Args:
             slug: Path parameter.
             commit_sha: Body parameter.
+            upload_uid: Build the archive of an upload from `createDocsUpload` instead of the repository. An upload is published once, and sending the same request again returns the same publish, unless it failed or was cancelled. To publish again, open a new upload. When Scalar hosts the repository, a production publish also replaces the content of the tracked branch with the archive, and a preview leaves the branch alone. Not together with `commitSha`.
             preview: Body parameter.
-            config_path: Body parameter.
+            config_path: The config file to build from, relative to the root of the repository or of the archive. For a repository it defaults to the path saved in the project's settings, otherwise to `scalar.config.json`.
             extra_headers: Send extra headers with the request.
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ScalarDocPublishProjectResponse: Default Response
@@ -489,13 +548,18 @@ class ScalarDocsResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "commit_sha": commit_sha,
+                    "upload_uid": upload_uid,
                     "preview": preview,
                     "config_path": config_path,
                 },
                 scalar_doc_publish_project_params.ScalarDocPublishProjectParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ScalarDocPublishProjectResponse,
         )
@@ -511,6 +575,7 @@ class ScalarDocsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ScalarDocListProjectConfigResponse:
         """
         Read `scalar.config.json` straight from the project repository, without cloning it. `baseToken` is the compare-and-swap handle for a later write.
@@ -522,6 +587,7 @@ class ScalarDocsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ScalarDocListProjectConfigResponse: Default Response
@@ -542,6 +608,7 @@ class ScalarDocsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {"ref": ref}, scalar_doc_list_project_config_params.ScalarDocListProjectConfigParams
                 ),
@@ -564,6 +631,7 @@ class ScalarDocsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ScalarDocUpdateProjectConfigResponse:
         """
         Commit `scalar.config.json` straight to the project repository. Pass the `baseToken` from the read this edit was based on; a conflict means the file moved underneath it.
@@ -579,6 +647,7 @@ class ScalarDocsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ScalarDocUpdateProjectConfigResponse: Default Response
@@ -606,7 +675,11 @@ class ScalarDocsResource(SyncAPIResource):
                 scalar_doc_update_project_config_params.ScalarDocUpdateProjectConfigParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ScalarDocUpdateProjectConfigResponse,
         )
@@ -621,6 +694,7 @@ class ScalarDocsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ScalarDocListProjectDomainResponse:
         """
         The domains the project serves on — the Scalar-hosted one and the custom one, when set.
@@ -631,6 +705,7 @@ class ScalarDocsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ScalarDocListProjectDomainResponse: Default Response
@@ -647,7 +722,11 @@ class ScalarDocsResource(SyncAPIResource):
         return self._get(
             path_template("/v1/docs/{slug}/domain", **{"slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ScalarDocListProjectDomainResponse,
         )
@@ -662,6 +741,7 @@ class ScalarDocsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ScalarDocListProjectDomainStatusResponse:
         """
         Whether the project custom domain points at Scalar yet. `expected` is the CNAME record to create; `found` is what resolves today. A project with no custom domain reports `verified` with no expected record, because Scalar serves its own subdomain directly.
@@ -672,6 +752,7 @@ class ScalarDocsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ScalarDocListProjectDomainStatusResponse: Default Response
@@ -688,7 +769,11 @@ class ScalarDocsResource(SyncAPIResource):
         return self._get(
             path_template("/v1/docs/{slug}/domain/status", **{"slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ScalarDocListProjectDomainStatusResponse,
         )
@@ -712,6 +797,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ScalarDocListGuidesResponse:
         """
         List all guide projects.
@@ -721,6 +807,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ScalarDocListGuidesResponse: Default Response
@@ -733,7 +820,11 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         return await self._get(
             "/v1/guides",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ScalarDocListGuidesResponse,
         )
@@ -752,6 +843,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ScalarDocCreateGuideResponse:
         """
         Create a guide project.
@@ -766,6 +858,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ScalarDocCreateGuideResponse: Default Response
@@ -793,7 +886,11 @@ class AsyncScalarDocsResource(AsyncAPIResource):
                 scalar_doc_create_guide_params.ScalarDocCreateGuideParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ScalarDocCreateGuideResponse,
         )
@@ -808,6 +905,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ScalarDocPublishGuideResponse:
         """
         Start a new publish process.
@@ -818,6 +916,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ScalarDocPublishGuideResponse: Default Response
@@ -834,7 +933,11 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         return await self._post(
             path_template("/v1/guides/{slug}/publish", **{"slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ScalarDocPublishGuideResponse,
         )
@@ -842,6 +945,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
     async def list_projects(
         self,
         *,
+        cursor: str | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -849,16 +953,19 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ScalarDocListProjectsResponse:
         """
-        List every docs project on the team.
+        List the docs projects on the team, a page of 50 at a time unless `limit` says otherwise: send the `nextCursor` of a page as `cursor` to get the next one.
 
         Args:
+            cursor: The `nextCursor` of the previous page, to continue after it.
             limit: Query parameter.
             extra_headers: Send extra headers with the request.
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ScalarDocListProjectsResponse: Default Response
@@ -875,8 +982,9 @@ class AsyncScalarDocsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
-                    {"limit": limit}, scalar_doc_list_projects_params.ScalarDocListProjectsParams
+                    {"cursor": cursor, "limit": limit}, scalar_doc_list_projects_params.ScalarDocListProjectsParams
                 ),
             ),
             cast_to=ScalarDocListProjectsResponse,
@@ -889,15 +997,17 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         slug: Slug | Omit = omit,
         is_private: bool | Omit = omit,
         blank: bool | Omit = omit,
-        provider: Literal["forgejo", "github", "bitbucket"],
+        provider: Literal["forgejo", "github", "bitbucket", "gitlab"],
         github_repository: scalar_doc_create_project_params.GithubRepository | Omit = omit,
         bitbucket_repository: scalar_doc_create_project_params.BitbucketRepository | Omit = omit,
+        gitlab_repository: scalar_doc_create_project_params.GitlabRepository | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> DocsProject:
         """
         Create a docs project. Omit `provider` to have Scalar host the repository.
@@ -910,10 +1020,12 @@ class AsyncScalarDocsResource(AsyncAPIResource):
             provider: Body parameter.
             github_repository: Body parameter.
             bitbucket_repository: Body parameter.
+            gitlab_repository: Body parameter.
             extra_headers: Send extra headers with the request.
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             DocsProject: Default Response
@@ -937,11 +1049,16 @@ class AsyncScalarDocsResource(AsyncAPIResource):
                     "provider": provider,
                     "github_repository": github_repository,
                     "bitbucket_repository": bitbucket_repository,
+                    "gitlab_repository": gitlab_repository,
                 },
                 scalar_doc_create_project_params.ScalarDocCreateProjectParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=DocsProject,
         )
@@ -956,6 +1073,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> DocsProject:
         """
         Get a single docs project by its slug.
@@ -966,6 +1084,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             DocsProject: Default Response
@@ -982,7 +1101,11 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/docs/{slug}", **{"slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=DocsProject,
         )
@@ -998,12 +1121,14 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         active_theme_id: Nanoid | Omit = omit,
         agent_enabled: bool | Omit = omit,
         analytics_enabled: bool | Omit = omit,
+        promotion: Literal["automatic", "manual"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ScalarDocUpdateProjectResponse:
         """
         Update project settings. Set `isPrivate` with `accessGroups` to put the site behind a login.
@@ -1017,10 +1142,12 @@ class AsyncScalarDocsResource(AsyncAPIResource):
             active_theme_id: Body parameter.
             agent_enabled: Body parameter.
             analytics_enabled: Body parameter.
+            promotion: When a build a dependency caused goes live: `automatic` on its own, `manual` when `rollbackDocsPublish` sets it live. A value equal to the team's policy for production is not stored, so the project keeps following the team.
             extra_headers: Send extra headers with the request.
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ScalarDocUpdateProjectResponse: Default Response
@@ -1045,11 +1172,16 @@ class AsyncScalarDocsResource(AsyncAPIResource):
                     "active_theme_id": active_theme_id,
                     "agent_enabled": agent_enabled,
                     "analytics_enabled": analytics_enabled,
+                    "promotion": promotion,
                 },
                 scalar_doc_update_project_params.ScalarDocUpdateProjectParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ScalarDocUpdateProjectResponse,
         )
@@ -1064,6 +1196,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ScalarDocDeleteProjectResponse:
         """
         Delete a docs project, its deploys, its publish records and its cached builds.
@@ -1074,6 +1207,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ScalarDocDeleteProjectResponse: Default Response
@@ -1090,7 +1224,11 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         return await self._delete(
             path_template("/v1/docs/{slug}", **{"slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ScalarDocDeleteProjectResponse,
         )
@@ -1099,7 +1237,8 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         self,
         slug: str,
         *,
-        commit_sha: str | Omit = omit,
+        commit_sha: Union[Literal[""], str] | Omit = omit,
+        upload_uid: str | Omit = omit,
         preview: bool | Omit = omit,
         config_path: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -1108,19 +1247,22 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ScalarDocPublishProjectResponse:
         """
-        Start a build and deploy. The returned `publishUid` identifies the publish record.
+        Start a build and deploy of the tracked branch, of `commitSha`, or of the archive uploaded as `uploadUid`. The returned `publishUid` identifies the publish record.
 
         Args:
             slug: Path parameter.
             commit_sha: Body parameter.
+            upload_uid: Build the archive of an upload from `createDocsUpload` instead of the repository. An upload is published once, and sending the same request again returns the same publish, unless it failed or was cancelled. To publish again, open a new upload. When Scalar hosts the repository, a production publish also replaces the content of the tracked branch with the archive, and a preview leaves the branch alone. Not together with `commitSha`.
             preview: Body parameter.
-            config_path: Body parameter.
+            config_path: The config file to build from, relative to the root of the repository or of the archive. For a repository it defaults to the path saved in the project's settings, otherwise to `scalar.config.json`.
             extra_headers: Send extra headers with the request.
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ScalarDocPublishProjectResponse: Default Response
@@ -1139,13 +1281,18 @@ class AsyncScalarDocsResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "commit_sha": commit_sha,
+                    "upload_uid": upload_uid,
                     "preview": preview,
                     "config_path": config_path,
                 },
                 scalar_doc_publish_project_params.ScalarDocPublishProjectParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ScalarDocPublishProjectResponse,
         )
@@ -1161,6 +1308,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ScalarDocListProjectConfigResponse:
         """
         Read `scalar.config.json` straight from the project repository, without cloning it. `baseToken` is the compare-and-swap handle for a later write.
@@ -1172,6 +1320,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ScalarDocListProjectConfigResponse: Default Response
@@ -1192,6 +1341,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"ref": ref}, scalar_doc_list_project_config_params.ScalarDocListProjectConfigParams
                 ),
@@ -1214,6 +1364,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ScalarDocUpdateProjectConfigResponse:
         """
         Commit `scalar.config.json` straight to the project repository. Pass the `baseToken` from the read this edit was based on; a conflict means the file moved underneath it.
@@ -1229,6 +1380,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ScalarDocUpdateProjectConfigResponse: Default Response
@@ -1256,7 +1408,11 @@ class AsyncScalarDocsResource(AsyncAPIResource):
                 scalar_doc_update_project_config_params.ScalarDocUpdateProjectConfigParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ScalarDocUpdateProjectConfigResponse,
         )
@@ -1271,6 +1427,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ScalarDocListProjectDomainResponse:
         """
         The domains the project serves on — the Scalar-hosted one and the custom one, when set.
@@ -1281,6 +1438,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ScalarDocListProjectDomainResponse: Default Response
@@ -1297,7 +1455,11 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/docs/{slug}/domain", **{"slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ScalarDocListProjectDomainResponse,
         )
@@ -1312,6 +1474,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ScalarDocListProjectDomainStatusResponse:
         """
         Whether the project custom domain points at Scalar yet. `expected` is the CNAME record to create; `found` is what resolves today. A project with no custom domain reports `verified` with no expected record, because Scalar serves its own subdomain directly.
@@ -1322,6 +1485,7 @@ class AsyncScalarDocsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ScalarDocListProjectDomainStatusResponse: Default Response
@@ -1338,7 +1502,11 @@ class AsyncScalarDocsResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/docs/{slug}/domain/status", **{"slug": slug}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ScalarDocListProjectDomainStatusResponse,
         )

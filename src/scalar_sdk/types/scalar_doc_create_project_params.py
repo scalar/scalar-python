@@ -8,7 +8,7 @@ from .._utils import PropertyInfo
 
 from .slug import Slug
 
-__all__ = ["ScalarDocCreateProjectParams", "GithubRepository", "BitbucketRepository"]
+__all__ = ["ScalarDocCreateProjectParams", "GithubRepository", "BitbucketRepository", "GitlabRepository"]
 
 
 class ScalarDocCreateProjectParams(TypedDict, total=False):
@@ -20,11 +20,17 @@ class ScalarDocCreateProjectParams(TypedDict, total=False):
 
     blank: bool
 
-    provider: Required[Literal["forgejo", "github", "bitbucket"]]
+    provider: Required[Literal["forgejo", "github", "bitbucket", "gitlab"]]
 
     github_repository: Annotated[GithubRepository, PropertyInfo(alias="githubRepository")]
 
     bitbucket_repository: Annotated[BitbucketRepository, PropertyInfo(alias="bitbucketRepository")]
+
+    gitlab_repository: Annotated[GitlabRepository, PropertyInfo(alias="gitlabRepository")]
+
+
+class GitlabRepository(TypedDict, total=False):
+    id: Required[int]
 
 
 class BitbucketRepository(TypedDict, total=False):
