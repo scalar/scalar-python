@@ -30,10 +30,10 @@ class RepositoryLinkParams(TypedDict, total=False):
 
     repository_id: Required[Annotated[int, PropertyInfo(alias="repositoryId")]]
 
-    base_branch: Required[Annotated[str, PropertyInfo(alias="baseBranch")]]
-    """Release promote branch. Platform-managed branches such as scalar-next and scalar-generated are reserved."""
+    base_branch: Annotated[str, PropertyInfo(alias="baseBranch")]
+    """Release promote branch, which cannot be a platform-managed one such as scalar-next or scalar-generated; omit to keep the branch the config declares, or `main` when it declares none or a platform-managed one."""
 
     promotion: Literal["automatic", "manual"]
-    """Controls when a build becomes current and syncs to GitHub. Omit to preserve the saved policy."""
+    """Controls when a build becomes current and syncs to GitHub. The target follows the team's production policy unless it sets its own; a value equal to the team's is not stored. Omit to keep the current setting."""
 
     prerelease_type: Annotated[str, PropertyInfo(alias="prereleaseType")]

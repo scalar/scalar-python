@@ -93,6 +93,7 @@ class TestScalarDocs:
             active_theme_id="TakgbKJ5m9gl0JDMbcJqL",
             agent_enabled=True,
             analytics_enabled=True,
+            promotion="manual",
         )
 
     @smoke_case("scalarDocs.deleteProject:single", operation="deleteProject", path="/v1/docs/{slug}")

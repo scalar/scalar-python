@@ -3,7 +3,7 @@
 import typing as _t
 
 from . import types
-from ._types import NOT_GIVEN, Omit, NoneType, NotGiven, Transport, ProxiesTypes, omit, not_given
+from ._types import NOT_GIVEN, Omit, NoneType, NotGiven, Transport, ProxiesTypes, omit, not_given, AuthTokenProvider
 from ._utils import file_from_path
 from ._client import Client, Stream, Scalar, Timeout, Transport, AsyncClient, AsyncStream, AsyncScalar, RequestOptions
 from ._models import BaseModel
@@ -41,6 +41,7 @@ __all__ = [
     "not_given",
     "Omit",
     "omit",
+    "AuthTokenProvider",
     "ScalarError",
     "APIError",
     "APIStatusError",

@@ -54,7 +54,7 @@ class RepositoriesResource(SyncAPIResource):
             "dart",
         ],
         repository_id: int,
-        base_branch: str,
+        base_branch: str | Omit = omit,
         promotion: Literal["automatic", "manual"] | Omit = omit,
         prerelease_type: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -66,14 +66,14 @@ class RepositoriesResource(SyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> RepositoryLinkResponse:
         """
-        Link an existing language target to a GitHub repository accessible through the Scalar GitHub App. Requires team edit permission and a paid SDK automation plan. Native delivery writes at the repository root; use a separate repository for each target. Directory fields are unsupported. Linking can immediately sync the current build under automatic promotion; pass promotion: manual to hold it back. If GitHub access is missing, connect GitHub and grant the App access in Scalar Dashboard before retrying.
+        Link an existing language target to a GitHub repository accessible through the Scalar GitHub App. Requires team edit permission and a paid SDK automation plan. Native delivery writes at the repository root; use a separate repository for each target. Directory fields are unsupported. Linking can immediately sync the current build under an automatic policy; pass promotion: manual to hold it back. If GitHub access is missing, connect GitHub and grant the App access in Scalar Dashboard before retrying.
 
         Args:
             uid: Path parameter.
             language: Body parameter.
             repository_id: Body parameter.
-            base_branch: Release promote branch. Platform-managed branches such as scalar-next and scalar-generated are reserved.
-            promotion: Controls when a build becomes current and syncs to GitHub. Omit to preserve the saved policy.
+            base_branch: Release promote branch, which cannot be a platform-managed one such as scalar-next or scalar-generated; omit to keep the branch the config declares, or `main` when it declares none or a platform-managed one.
+            promotion: Controls when a build becomes current and syncs to GitHub. The target follows the team's production policy unless it sets its own; a value equal to the team's is not stored. Omit to keep the current setting.
             prerelease_type: Body parameter.
             extra_headers: Send extra headers with the request.
             extra_query: Send extra query parameters with the request.
@@ -90,7 +90,6 @@ class RepositoriesResource(SyncAPIResource):
                 uid="UakgbKJ5m9gl0JDMbcJqL",
                 language="typescript",
                 repository_id=123456789,
-                base_branch="main",
             )
             ```
         """
@@ -313,7 +312,7 @@ class AsyncRepositoriesResource(AsyncAPIResource):
             "dart",
         ],
         repository_id: int,
-        base_branch: str,
+        base_branch: str | Omit = omit,
         promotion: Literal["automatic", "manual"] | Omit = omit,
         prerelease_type: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -325,14 +324,14 @@ class AsyncRepositoriesResource(AsyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> RepositoryLinkResponse:
         """
-        Link an existing language target to a GitHub repository accessible through the Scalar GitHub App. Requires team edit permission and a paid SDK automation plan. Native delivery writes at the repository root; use a separate repository for each target. Directory fields are unsupported. Linking can immediately sync the current build under automatic promotion; pass promotion: manual to hold it back. If GitHub access is missing, connect GitHub and grant the App access in Scalar Dashboard before retrying.
+        Link an existing language target to a GitHub repository accessible through the Scalar GitHub App. Requires team edit permission and a paid SDK automation plan. Native delivery writes at the repository root; use a separate repository for each target. Directory fields are unsupported. Linking can immediately sync the current build under an automatic policy; pass promotion: manual to hold it back. If GitHub access is missing, connect GitHub and grant the App access in Scalar Dashboard before retrying.
 
         Args:
             uid: Path parameter.
             language: Body parameter.
             repository_id: Body parameter.
-            base_branch: Release promote branch. Platform-managed branches such as scalar-next and scalar-generated are reserved.
-            promotion: Controls when a build becomes current and syncs to GitHub. Omit to preserve the saved policy.
+            base_branch: Release promote branch, which cannot be a platform-managed one such as scalar-next or scalar-generated; omit to keep the branch the config declares, or `main` when it declares none or a platform-managed one.
+            promotion: Controls when a build becomes current and syncs to GitHub. The target follows the team's production policy unless it sets its own; a value equal to the team's is not stored. Omit to keep the current setting.
             prerelease_type: Body parameter.
             extra_headers: Send extra headers with the request.
             extra_query: Send extra query parameters with the request.
@@ -349,7 +348,6 @@ class AsyncRepositoriesResource(AsyncAPIResource):
                 uid="UakgbKJ5m9gl0JDMbcJqL",
                 language="typescript",
                 repository_id=123456789,
-                base_branch="main",
             )
             ```
         """

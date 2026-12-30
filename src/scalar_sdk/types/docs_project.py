@@ -1,6 +1,7 @@
 # File generated from our OpenAPI spec by Scalar. See README.md for details.
 
 from typing import Optional
+from typing_extensions import Literal
 
 from pydantic import Field as FieldInfo
 
@@ -35,3 +36,6 @@ class DocsProject(BaseModel):
     last_published: Optional[Timestamp] = FieldInfo(alias="lastPublished", default=None)
 
     publish_status: str = FieldInfo(alias="publishStatus")
+
+    promotion: Optional[Literal["automatic", "manual"]] = None
+    """When a build a dependency caused goes live: the project's own setting, else the team's policy for production. `manual` holds it until `rollbackDocsPublish` sets it live."""
